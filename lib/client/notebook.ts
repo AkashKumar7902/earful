@@ -44,12 +44,15 @@ async function open() {
 
 type SampleEntry = { id: string; person: { id: string; name: string } };
 async function loadSamples(stored: Note[]): Promise<Note[]> {
-  const r = await fetch("/samples/index.json", { cache: "no-cache" });
-  if (!r.ok) return [];
+  const r = await fetch("/samples/index.json", { cache: "no-cache" }).catch(() => null);
+  if (!r?.ok) return [];
   const list = (await r.json()) as SampleEntry[];
-  return Promise.all(list.map(async ({ id }) => {
+  // a sample that does not arrive is left out; the notes on this device still open
+  const loaded = await Promise.all(list.map(async ({ id }) => {
     const base = `/samples/${id}/`;
-    const fresh = (await (await fetch(base + "note.json", { cache: "no-cache" })).json()) as Note;
+    const r = await fetch(base + "note.json", { cache: "no-cache" }).catch(() => null);
+    if (!r?.ok) return null;
+    const fresh = (await r.json()) as Note;
     const urlOf = (name: string) => base + (name === "note" ? "note.m4a" : name + ".wav");
     let note = withUrls(fresh, urlOf);
     // a day rail starts today, wherever the sample was made
@@ -60,6 +63,7 @@ async function loadSamples(stored: Note[]): Promise<Note[]> {
       note = { ...note, answers: old.answers, back: old.back, kept: old.kept, sentAt: old.sentAt };
     return note;
   }));
+  return loaded.filter((n): n is Note => !!n);
 }
 function mergePeople(stored: Person[], samples: Note[]): Person[] {
   const out = [...stored];
@@ -69,6 +73,7 @@ function mergePeople(stored: Person[], samples: Note[]): Person[] {
 
 // ---- a note nobody has heard ----
 export async function bring(sound: Blob, source: Exclude<Source, "sample">) {
+  await load(); // loading replaces the list, so a note brought before it ends would vanish and its answer be lost
   const id = "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const original = URL.createObjectURL(sound);
   urls.set(id, [original]);
@@ -104,7 +109,7 @@ async function run(id: string, sound: Blob) {
     if (stop.signal.aborted) return;
     console.error(e);
   } finally {
-    running.delete(id);
+    if (running.get(id) === stop) running.delete(id);
   }
   // a stream that ends without a screen leaves a plain bubble
   const n = find(id);

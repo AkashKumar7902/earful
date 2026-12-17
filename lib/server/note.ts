@@ -49,6 +49,7 @@ export async function makeNote({ read, headers, visitor, signal, send }: Job) {
       send({ e: "line", fps: 50, loud: env.loud, pitch: env.pitch, voice: env.voice, tone: { wav: wav.toString("base64"), a: t.a, b: t.b } }); mark("line");
       return env;
     });
+    lineP.catch(() => {}); // awaited below on every path but a visitor leaving mid-hearing, where it must not crash the process
     if (peakDb(prep.pcm8) < QUIET_DB) { await lineP; return plain("quiet"); }
     if (!allow(visitor, "note")) { await lineP; return plain("spent"); }
 

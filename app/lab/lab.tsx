@@ -125,14 +125,18 @@ export function Lab() {
     void book.fromShare(shared).then((id) => id && setOpen(id));
   }, []);
 
+  const held = useRef(false);
   const startHold = async () => {
+    held.current = true;
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // let go while the microphone was still being asked for (the iPhone's prompt): never start recording
+    if (!held.current) { stream.getTracks().forEach((t) => t.stop()); return; }
     const r = new MediaRecorder(stream), parts: Blob[] = [];
     r.ondataavailable = (e) => parts.push(e.data);
     r.onstop = () => { stream.getTracks().forEach((t) => t.stop()); void book.bring(new Blob(parts, { type: r.mimeType }), "hold").then(setOpen); };
     r.start(); rec.current = { r, parts };
   };
-  const endHold = () => { rec.current?.r.stop(); rec.current = null; };
+  const endHold = () => { held.current = false; rec.current?.r.stop(); rec.current = null; };
 
   return (
     <main>

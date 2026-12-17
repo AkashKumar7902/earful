@@ -1,20 +1,28 @@
 // The stream from POST /api/note, read line by line, and each line turned into a Note update.
 // Chunks do not end on line ends, so an unfinished line waits for the next chunk.
+// A reader, not `for await` over the stream: Safari on the iPhone cannot iterate a ReadableStream.
 import { addHours } from "../contract/check.ts";
 import type { Clip, Note, NoteEvent, Piece, Stage, WireClip } from "../contract/types.ts";
 import { wallSound } from "./store.ts";
 
 export async function* readLines(body: ReadableStream<Uint8Array>): AsyncGenerator<NoteEvent> {
+  const reader = body.getReader(), dec = new TextDecoder();
   let rest = "";
-  for await (const text of body.pipeThrough(new TextDecoderStream() as unknown as ReadableWritablePair<string, Uint8Array>)) {
-    rest += text;
-    let i: number;
-    while ((i = rest.indexOf("\n")) >= 0) {
-      const line = rest.slice(0, i).trim(); rest = rest.slice(i + 1);
-      if (line) yield JSON.parse(line) as NoteEvent;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      rest += done ? dec.decode() : dec.decode(value, { stream: true });
+      let i: number;
+      while ((i = rest.indexOf("\n")) >= 0) {
+        const line = rest.slice(0, i).trim(); rest = rest.slice(i + 1);
+        if (line) yield JSON.parse(line) as NoteEvent;
+      }
+      if (done) break;
     }
+    if (rest.trim()) yield JSON.parse(rest) as NoteEvent;
+  } finally {
+    reader.cancel().catch(() => {}); // a caller that stops early lets go of the connection
   }
-  if (rest.trim()) yield JSON.parse(rest) as NoteEvent;
 }
 
 // Sends one sound and yields what comes back. The visitor's time zone goes along, so "Saturday" is theirs.

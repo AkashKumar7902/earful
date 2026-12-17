@@ -493,7 +493,8 @@ export function check(program: string, words: Word[], { loud = null, duration = 
       return s;
     };
     // "I need to know" must not lose its I
-    if (ASKS.includes(r.type) && bare(words[out.from - 1]?.t ?? "") === "i") out.from--;
+    // ("Neither do I. Can you..." keeps its "I" out: that one ends the sentence before)
+    if (ASKS.includes(r.type) && bare(words[out.from - 1]?.t ?? "") === "i" && !isEnd(words[out.from - 1].t)) out.from--;
     const tail = words.slice(Math.max(0, words0[0] - 12), words0[1] + 13).map((w) => bare(w.t)).join(" ");
     if (r.type === "Fork") {
       out.ends = {};
