@@ -1,0 +1,3 @@
+root = Note([call])
+call = Fork([34, 40], $call, "I'll call you tonight.", "I can't call tonight, sorry.")
+$call = null

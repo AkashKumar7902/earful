@@ -1,0 +1,4 @@
+root = Note([who, pizza])
+who = Beads([18, 22], $who, [[19, 19], [22, 22]], @Names($who, "is", "are") + " coming.", "Tom and Alex can't come.")
+pizza = Keep([23, 28])
+$who = null

@@ -1,0 +1,4 @@
+root = Note([wedding, speech])
+wedding = Fork([28, 35], $wedding, "I'm still coming on Friday.", "I won't be able to make it on Friday.")
+speech = Gold([17, 22])
+$wedding = null

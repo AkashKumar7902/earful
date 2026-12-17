@@ -1,0 +1,3 @@
+root = Note([drinks])
+drinks = Fork([30, 38], $drinks, "I'll grab some drinks on the way over.", "I won't be able to grab drinks, sorry.")
+$drinks = null

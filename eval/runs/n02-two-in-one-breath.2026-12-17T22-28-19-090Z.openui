@@ -1,0 +1,6 @@
+root = Note([cat, bins, back])
+cat = Fork([3, 7], $cat, "I'll feed the cat.", "I can't feed the cat, sorry.")
+bins = Fork([9, 12], $bins, "I'll put the bins out.", "I can't put the bins out, sorry.")
+back = Keep([16, 19])
+$cat = null
+$bins = null

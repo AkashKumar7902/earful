@@ -1,0 +1,5 @@
+root = Note([oven, mia])
+oven = Fork([19, 26], $oven, "I'll put the oven on at five.", "I can't put the oven on at five, sorry.")
+mia = Fork([42, 50], $mia, "I'll get Mia from swimming.", "Can you get Mia from swimming?", [42, 48], [48, 50])
+$oven = null
+$mia = null

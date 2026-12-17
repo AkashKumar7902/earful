@@ -13,7 +13,7 @@ let prompt: string | null = null;
 type Attempt = { out: string; ms: number } | { spent: true } | { error: string };
 export type Written = { ok: true; program: string; checked: Checked; tries: number; ms: number[] } | { ok: false; why: "spent" | "unwritten"; tries: number; reasons: string[] };
 
-async function ask(words: Word[], refused: { out: string; why: string[] } | null, signal: AbortSignal): Promise<Attempt> {
+export async function ask(words: Word[], refused: { out: string; why: string[] } | null, signal: AbortSignal): Promise<Attempt> {
   const key = process.env.THESYS_API_KEY;
   if (!key) return { error: "no THESYS_API_KEY" };
   prompt ??= systemPrompt();

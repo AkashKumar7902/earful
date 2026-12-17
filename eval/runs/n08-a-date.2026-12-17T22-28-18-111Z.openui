@@ -1,0 +1,5 @@
+root = Note([appointment, call])
+appointment = Fork([13, 24], $appointment, "The 14th of January at 9:10 works for me.", "I can't make that date and time.")
+call = $appointment == "b" ? Fork([27, 31], $call, "I'll give you a call to reschedule.", "I'll call you back later.") : null
+$appointment = null
+$call = null
