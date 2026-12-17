@@ -1,0 +1,129 @@
+{
+  "about": "Short invented notes for scoring the understanding. Written before any rule change. 'seen' notes may be used while improving the rules; 'unseen' notes are scored once, at the end. asks: what must be lifted, with the words expected in print ('alt' are other acceptable prints). decoys: phrases that must never be lifted. optional: may be lifted or not. gap: an ask today's library cannot answer faithfully.",
+  "notes": [
+    {
+      "id": "n01-angry", "set": "seen", "kind": "angry, call me",
+      "text": "Right. I've rung you four times. Four. [sighs] You said six o'clock, and I stood outside that cinema like an idiot for an hour. Do you know how that felt? No, you don't. Just call me when you get this. Tonight. I mean it.",
+      "asks": [{ "type": "Fork", "words": "Just call me when you get this.", "alt": ["call me when you get this."] }],
+      "decoys": ["Do you know how that felt?"]
+    },
+    {
+      "id": "n02-two-in-one-breath", "set": "seen", "kind": "two asks in one breath",
+      "text": "Hiya, it's Dad. Can you feed the cat and put the bins out while we're away? We're back Sunday night. Oh, don't worry about the plants, your mum's sorted them. Ta, love.",
+      "asks": [
+        { "type": "Fork", "words": "Can you feed the cat" },
+        { "type": "Fork", "words": "put the bins out while we're away?", "alt": ["and put the bins out while we're away?", "put the bins out"] }
+      ],
+      "decoys": ["don't worry about the plants,"],
+      "optional": ["We're back Sunday night."]
+    },
+    {
+      "id": "n03-ask-in-a-story", "set": "seen", "kind": "an ask inside a story",
+      "text": "So I'm at Gemma's wedding, and the best man stands up, no notes, nothing, and he goes, \"Has anyone got a pen?\" [laughs] At his own speech! Anyway, are you still coming to mine on Friday? Because the rest of it, honestly, you had to be there.",
+      "asks": [{ "type": "Fork", "words": "are you still coming to mine on Friday?" }],
+      "decoys": ["\"Has anyone got a pen?\""]
+    },
+    {
+      "id": "n04-answered-later", "set": "seen", "kind": "an ask she answers thirty words later",
+      "text": "Morning, love. Could you dig out the blue folder for me, the one with the house papers? I need it for the solicitor on Monday. Oh, the traffic this morning, honestly, forty minutes just to get round the roundabout, and the man in front was towing a caravan with a bike on the back. Actually, don't worry about the folder, I've just found it in the car. Speak later.",
+      "asks": [],
+      "decoys": ["Could you dig out the blue folder for me, the one with the house papers?"]
+    },
+    {
+      "id": "n05-withdrawn", "set": "seen", "kind": "a withdrawn ask",
+      "text": "Hi, it's Lou. Can you bring your speaker on Saturday? No, don't. Forget that. Ben's bringing his. And is Tom coming, or Alex? I need numbers for the pizza.",
+      "asks": [{ "type": "Beads", "words": "is Tom coming, or Alex?", "names": ["Tom", "Alex"] }],
+      "decoys": ["Can you bring your speaker on Saturday?"]
+    },
+    {
+      "id": "n06-call-me", "set": "unseen", "kind": "call me",
+      "text": "Hi, this is Karen from Northgate Surgery. It's about your blood test, nothing to worry about. Could you give us a ring back when you get a chance? We're open till half six. Thanks, bye.",
+      "asks": [{ "type": "Fork", "words": "Could you give us a ring back when you get a chance?", "alt": ["Could you give us a ring back"] }],
+      "decoys": [],
+      "optional": ["We're open till half six."]
+    },
+    {
+      "id": "n07-three-choices", "set": "seen", "kind": "a list of three to choose from",
+      "text": "Film night! Right, you choose. The Bond one, the one with the dog, or that Swedish thing Mark keeps going on about? I'm doing popcorn either way. [laughs] Oh, and can you grab some drinks on the way over?",
+      "asks": [{ "type": "Fork", "words": "can you grab some drinks on the way over?", "alt": ["can you grab some drinks"] }],
+      "gap": ["The Bond one, the one with the dog, or that Swedish thing Mark keeps going on about?"],
+      "decoys": []
+    },
+    {
+      "id": "n08-a-date", "set": "seen", "kind": "a date",
+      "text": "Hello, it's Sandra from Brook Street Dental. We need to move your check-up. Can you do the fourteenth of January instead, at ten past nine? If not, just give us a call and we'll find another time. Thank you.",
+      "asks": [{ "type": "Fork", "words": "Can you do the fourteenth of January instead, at ten past nine?", "alt": ["Can you do the fourteenth of January instead,"] }],
+      "decoys": [],
+      "optional": ["just give us a call and we'll find another time."]
+    },
+    {
+      "id": "n09-place-with-hours", "set": "unseen", "kind": "a place with hours",
+      "text": "Hiya. I've left my glasses at Boots on the high street. Honestly, what am I like? They're keeping them behind the counter. What time can you get there tomorrow? Not after five, mind, they shut early on Saturdays. Love you.",
+      "asks": [{ "type": "Slide", "unit": "time", "words": "What time can you get there tomorrow?", "limits": [{ "side": "after", "at": "17:00" }], "place": "Boots" }],
+      "decoys": ["Honestly, what am I like?"]
+    },
+    {
+      "id": "n10-no-ask", "set": "unseen", "kind": "no ask at all",
+      "text": "Oh my god. You will not believe what the dog's just done. [laughs] He's pinched a whole baguette off the table, the whole thing, and he's marching round the garden with it like a trophy. [laughs] Anyway. That's the news. Love you.",
+      "asks": [],
+      "decoys": ["You will not believe what the dog's just done."]
+    },
+    {
+      "id": "n11-someone-else", "set": "seen", "kind": "half the note said to someone else",
+      "text": "Hi, it's me, I'm at the shops with the kids. Dylan, put that down. Put it down. Thank you. Can you put the oven on at five? Dylan, do you want the red one or the blue one? Pick one. Right. And are you getting Mia from swimming, or am I? Let me know.",
+      "asks": [
+        { "type": "Fork", "words": "Can you put the oven on at five?" },
+        { "type": "Fork", "words": "are you getting Mia from swimming, or am I?" }
+      ],
+      "decoys": ["Dylan, put that down.", "Dylan, do you want the red one or the blue one?"]
+    },
+    {
+      "id": "n12-polite", "set": "unseen", "kind": "a polite indirect ask",
+      "text": "Hello darling, it's Gran. I was only wondering, and you mustn't worry if you can't, whether you might be able to run me to the hospital on Thursday morning. It's my eye appointment, half past ten. Do you remember last time? We got lost in the car park for an hour. I could always get a taxi, it's no bother. Anyway. Let me know.",
+      "asks": [{ "type": "Fork", "words": "whether you might be able to run me to the hospital on Thursday morning.", "alt": ["you might be able to run me to the hospital on Thursday morning.", "I was only wondering, and you mustn't worry if you can't, whether you might be able to run me to the hospital on Thursday morning."] }],
+      "decoys": ["Do you remember last time?"],
+      "optional": ["It's my eye appointment, half past ten."]
+    },
+    {
+      "id": "n13-money-and-photo", "set": "unseen", "kind": "money, and send me something",
+      "text": "Hey, it's Rob. Did you get the tickets sorted? You did, yeah, Kim said. So can you send me the forty quid for mine? Whenever, no rush. Oh, and send me that photo from Saturday, the one by the lake. Cheers.",
+      "asks": [
+        { "type": "Fork", "words": "can you send me the forty quid for mine?" },
+        { "type": "Fork", "words": "send me that photo from Saturday,", "alt": ["send me that photo from Saturday, the one by the lake."] }
+      ],
+      "decoys": ["Did you get the tickets sorted?"]
+    },
+    {
+      "id": "n14-deadline-and-who", "set": "unseen", "kind": "who is coming, which day, a deadline",
+      "text": "Hi, it's Fran. I'm booking a table for Nan's birthday. Can you believe she's ninety? Are Joe and Ellie coming, or just you? I need to know by Wednesday. And which day's best for you, Friday or Saturday? Not Sunday, Nan's got church.",
+      "asks": [
+        { "type": "Beads", "words": "Are Joe and Ellie coming, or just you?", "names": ["Joe", "Ellie"] },
+        { "type": ["Slide", "Fork"], "unit": "day", "words": "which day's best for you, Friday or Saturday?", "limits": [{ "side": "on", "at": "sunday" }] }
+      ],
+      "decoys": ["Can you believe she's ninety?"],
+      "optional": ["I need to know by Wednesday."]
+    }
+  ],
+  "heard": [
+    {
+      "id": "mum-heard", "set": "seen", "stt": "../burn-the-chat-2026-12-17/v2/notes/mum/stt.json",
+      "asks": [
+        { "type": "Fork", "words": "can you bring the big pot,", "alt": ["So can you bring the big pot,"] },
+        { "type": "Slide", "unit": "time", "words": "What time can you get here?", "limits": [{ "side": "before", "at": "15:00" }], "place": "Hazelwood" },
+        { "type": "Beads", "words": "Is Sam coming, and Nell?", "names": ["Sam", "Nell"] },
+        { "type": "Fork", "words": "green or blue?", "alt": ["Quick, green or blue?"] }
+      ],
+      "decoys": ["guess who was in the cafe?", "You know Pauline.", "could you pick up some bread on your way, that seedy one from the place by you?", "Do these come any bigger?", "who buys a garden bench in December?", "Did we need a bench?", "Is it beautiful?", "Can you hear that?", "Can you hear me?", "What am I meant to do with a thumb?", "Where was I?", "so where does he go?", "Should I have worn gloves?"],
+      "tags": ["I've not rung, have I?", "you can't look at it, can you?"]
+    },
+    {
+      "id": "landlord-heard", "set": "seen", "stt": "../burn-the-chat-2026-12-17/v2/notes/landlord/stt.json",
+      "asks": [
+        { "type": "Slide", "unit": "day", "words": "which day suits you?", "limits": [{ "side": "before", "at": "wednesday" }] },
+        { "type": "Fork", "words": "will you be in?", "alt": ["And will you be in?"] },
+        { "type": "Fork", "words": "shall I let him in myself, or will you leave your key next door", "alt": ["shall I let him in myself, or will you leave your key next door with Brenda at number twelve?"], "branch": true }
+      ],
+      "decoys": ["You remember the man, don't you?"]
+    }
+  ]
+}
