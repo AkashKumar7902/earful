@@ -46,8 +46,8 @@ export async function run<T = unknown>(provider: string, endpoint: string, input
   return j;
 }
 
-// Every paid answer is written to EARFUL_KEEP when it is set (development only; the server keeps nothing).
-function keep(provider: string, endpoint: string, j: unknown) {
+// Every paid answer (and in development the model's) is written to EARFUL_KEEP when it is set. Unset, the server keeps nothing.
+export function keep(provider: string, endpoint: string, j: unknown) {
   const dir = process.env.EARFUL_KEEP;
   if (!dir) return;
   fs.mkdirSync(dir, { recursive: true });
@@ -68,8 +68,9 @@ export async function upload(url: string, bytes: Uint8Array, type: string, signa
 }
 // A link any service can fetch. It only works once the bytes are there. Monid's CDN keeps serving a link it has
 // already served until the link expires (an hour), even after the file is removed.
+// A link that ends in the file's extension, for services that judge the type by it, needs a name with one.
 export const link = (file: string, signal?: AbortSignal) =>
-  sfs<{ url: string }>("/cat", { path: file, ttl: "1h", extension: true }, signal).then((r) => r.output.url);
+  sfs<{ url: string }>("/cat", { path: file, ttl: "1h", extension: /\.[a-z0-9]+$/i.test(file) }, signal).then((r) => r.output.url);
 export const remove = (file: string) => sfs("/rm", { path: file, force: true }).then(() => true, () => false);
 
 // Anything we parked more than an hour ago goes. Files there are never deleted by Monid itself.

@@ -4,6 +4,7 @@
 import { MODEL, numbered, systemPrompt } from "../contract/library.ts";
 import { check, type Checked } from "../contract/check.ts";
 import type { Word } from "../contract/types.ts";
+import { keep } from "./monid.ts";
 
 const URL = "https://api.thesys.dev/v1/chat/completions";
 const BESIDE_AFTER = 8_000, GIVE_UP = 40_000;
@@ -25,6 +26,7 @@ async function ask(words: Word[], refused: { out: string; why: string[] } | null
     if (r.status === 429 || r.status === 402) return { spent: true };
     const out = j.choices?.[0]?.message?.content;
     if (!r.ok || !out) return { error: `model ${r.status} ${JSON.stringify(j.error ?? j).slice(0, 200)}` };
+    keep("thesys", "/chat", { model: MODEL, ms: Date.now() - t0, usage: (j as { usage?: unknown }).usage, out });
     return { out, ms: Date.now() - t0 };
   } catch (e) {
     return { error: (e as Error).message };

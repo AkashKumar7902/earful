@@ -31,6 +31,7 @@ type Job = { read: () => Promise<Uint8Array>; headers: Headers; visitor: string;
 export async function makeNote({ read, headers, visitor, signal, send }: Job) {
   const t0 = Date.now(), marks: string[] = [], mark = (s: string) => marks.push(`${s} ${((Date.now() - t0) / 1000).toFixed(2)}`);
   const file = `notes/${stamp()}.m4a`;
+  signal.addEventListener("abort", () => mark("gone"), { once: true });
   // asked for before the body is even read: it takes a few seconds and needs no bytes
   const slotP = slot(file, M4A_CAP, signal).finally(() => mark("slot"));
   slotP.catch(() => {});
@@ -39,8 +40,8 @@ export async function makeNote({ read, headers, visitor, signal, send }: Job) {
   try {
     const bytes = await read(); mark("body");
     const prep = await prepare(bytes, signal); mark("convert");
+    if (prep.long) return plain("long"); // the page keeps playing what was brought, whole
     send({ e: "sound", audio: prep.m4a.toString("base64"), type: "audio/mp4", bytes: prep.m4a.byteLength, duration: prep.duration }); mark("sound");
-    if (prep.long) return plain("long");
 
     // the line: drawn while the note is heard
     const lineP: Promise<Envelope> = envelope(prep.pcm8).then((env) => {
