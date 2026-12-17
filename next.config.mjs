@@ -1,5 +1,7 @@
 // ffmpeg-static must stay outside the bundle, or its binary path points nowhere (build/stack.md, finding B).
 export default {
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   serverExternalPackages: ["ffmpeg-static"],
   outputFileTracingIncludes: { "/api/note": ["./node_modules/ffmpeg-static/ffmpeg"] },
   async headers() {

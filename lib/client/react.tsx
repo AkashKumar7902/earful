@@ -17,7 +17,8 @@ import { clock, isAsk, isOpen, lineFor, reply as replyOf, seconds as secondsOf }
 import type { Answers, Note, Piece } from "../contract/types.ts";
 import * as book from "./notebook.ts";
 
-const server = (): book.State => ({ loaded: false, notes: [], people: [] });
+const EMPTY: book.State = { loaded: false, notes: [], people: [] };
+const server = () => EMPTY;
 // Every note and person on this device. Starts loading on first use.
 export function useNotebook() {
   const s = useSyncExternalStore(book.subscribe, book.snapshot, server);
