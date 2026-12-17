@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "app/api/note/route.ts": { "supportsCancellation": true }
+  }
+}
