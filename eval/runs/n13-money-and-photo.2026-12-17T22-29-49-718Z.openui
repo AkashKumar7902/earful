@@ -1,0 +1,5 @@
+root = Note([money, photo])
+money = Fork([15, 23], $money, "I'll send you the forty quid for your ticket.", "I can't send the forty quid right now, sorry.")
+photo = Fork([29, 39], $photo, "I'll send you the photo from Saturday by the lake.", "I can't send the photo right now, sorry.")
+$money = null
+$photo = null

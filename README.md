@@ -34,6 +34,10 @@ The Shortcut: Show in Share Sheet (Media, Files) · Get Contents of URL, POST, R
 
 Hearing is ElevenLabs Scribe through Monid; the screen is written by the free Gemini model through Thesys, then checked by code (`lib/contract/check.ts`). When the day's free calls are spent, a note stays a plain bubble that plays.
 
+## Understanding
+
+`eval/notes.json` holds labelled test notes, `eval/score.ts` scores them (`guards` and `score` are free; `run` makes real model calls, capped at 16 in `eval/runs/log.jsonl`), and `eval/earlier.ts` replays earlier notes and stored programs for free. Results: `docs/understanding.md`.
+
 ## Limits worth knowing
 
 - The ten notes a day per visitor are counted in memory, so on Vercel each running instance counts on its own.

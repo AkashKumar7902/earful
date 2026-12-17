@@ -169,6 +169,15 @@ export function asking(words: Word[], [from, to]: number[]): boolean {
   return false;
 }
 
+export function placeName(words: Word[], [from, to]: number[]): [number, number] | null {
+  let a = -1;
+  for (let i = from; i <= to; i++) {
+    const cap = /^["“]?[A-Z]/.test(words[i].t) && !/^(I|I'm|I've|I'll|At|To|In|On|From|The)$/.test(words[i].t.replace(/[^A-Za-z']/g, ""));
+    if (cap && a < 0) a = i;
+    if (a >= 0 && (!cap || /[,.;!?]$/.test(words[i].t))) return [a, cap ? i : i - 1];
+  }
+  return a >= 0 ? [a, to] : [from, to];
+}
 const SMALLWORDS = new Set("a an the one ones and or some of this that these those".split(" "));
 // A Fork that points at a mention, not a question: find the short question that names both its ends.
 export function whereAsked(words: Word[], [from, to]: number[], ends: ([number, number] | null)[]) {
@@ -186,15 +195,18 @@ export function whereAsked(words: Word[], [from, to]: number[], ends: ([number, 
   return null;
 }
 // How many things she offers in one question: "The Bond one, the one with the dog, or that Swedish thing?" is three.
+// fix: only parts with no verb of asking count, so "which day's best for you, Friday or Saturday?" is two
 export function choices(words: Word[], [from, to]: number[]) {
   let end = to;
   for (let i = from; i <= to; i++) if (/\?["”']?$/.test(words[i].t)) { end = i; break; }
-  const t = words.slice(from, end + 1).map((w) => w.t);
-  const or = t.map(bare).lastIndexOf("or");
-  if (or < 0) return 1;
-  let commas = 0;
-  for (let i = 0; i < or - 1; i++) if (/,$/.test(t[i]) && /^(the|a|an|that|this|those|these|my|your|[A-Z][a-z]+)$/.test(t[i + 1]) && !/^I('|$)/.test(t[i + 1])) commas++;
-  return commas + 2;
+  const parts: string[][] = [[]];
+  for (const w of words.slice(from, end + 1)) {
+    const t = bare(w.t);
+    if (t === "or") { parts.push([]); continue; }
+    parts.at(-1)!.push(t);
+    if (/,$/.test(w.t)) parts.push([]);
+  }
+  return parts.filter((p) => p.length && !p.some((t) => t === "you" || t === "i" || AUX.has(plainAux(t)) || ASKING.has(t)) && !(p.length === 1 && /^(not|no|yes|either|both|neither|so|and|then|quick|right|love)$/.test(p[0]))).length;
 }
 const TAIL = /^(the|that|this|those|these|with)$/;
 // "can you bring the big pot, the orange one?" -> stops at "pot,". Never when the tail holds an end or a choice.
@@ -246,8 +258,10 @@ function timesIn(tokens: string[], hint: string) {
     else if (/quarter past$/.test(prev)) min = 15;
     else if (/quarter to$/.test(prev)) min = -15;
     else if (NUM[t] && tokens[i + 1] === "thirty") { min = 30; i++; } else if (NUM[t] && tokens[i + 1] === "fifteen") { min = 15; i++; }
-    const near = tokens.slice(i + 1, i + 5).join(" ") + " " + hint;
-    if (h < 12 && (/\b(pm|afternoon|evening|tonight|night)\b/.test(near) || (h <= 7 && !/\b(am|morning)\b/.test(near)))) h += 12;
+    // fix: "am" and "pm" count only right after the number; the words around may say morning or evening
+    // ("what am I like?" is not a.m.)
+    const next = tokens.slice(i + 1, i + 3).join(" "), near = tokens.slice(i + 1, i + 5).join(" ") + " " + hint;
+    if (h < 12 && (/^(pm|p m)\b/.test(next) || /\b(afternoon|evening|tonight|night)\b/.test(near) || (h <= 7 && !/^(am|a m)\b/.test(next) && !/\bmorning\b/.test(near)))) h += 12;
     out.push(h * 60 + min);
   }
   return out;
@@ -325,6 +339,8 @@ function spoken(h: number, m: number) {
 const HOURS_EN = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven"];
 export function inHerWords(s: string, words: Word[]) {
   const said = " " + words.map((w) => bare(w.t)).join(" ") + " ";
+  // "I can't call back today, sorry.": a today she never said is left out, never a day or a time
+  s = s.replace(/(\b(?!on |by |until |till |from |at |for )[a-z']+) (today|tonight|tomorrow)(?=[,.!?]|$)/gi, (m, w, d) => said.includes(" " + d.toLowerCase() + " ") ? m : w);
   return s.replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/g, (m, d) => { const o = ordinal(+d); return o && said.includes(" " + o + " ") ? o : m; })
     .replace(/\b(\d{1,2})[:.](\d{2})\b/g, (m, h, mm) => spoken(+h, +mm).find((x) => said.includes(" " + x + " ")) ?? m);
 }
@@ -512,7 +528,9 @@ export function check(program: string, words: Word[], { loud = null, duration = 
       out.rail = railFor(out.unit, out.walls, date);
       if (!out.rail.some((v: string) => allowed(out.walls, v, out.rail))) { dropped.push({ id: r.id, why: "limits leave nothing" }); out.walls = []; }
       const pl = p.place ? span(p.place, r.id, true) : null;
-      out.place = pl ? { text: textOf(words, pl).replace(/[?!]+$/, ""), from: pl[0], to: pl[1] } : null;
+      // fix: the place is its name, "Boots", not "at Boots on the high street": the first run of capitalised words
+      const named = pl && placeName(words, pl);
+      out.place = named ? { text: textOf(words, named).replace(/[?!]+$/, ""), from: named[0], to: named[1] } : null;
     }
     if (r.type === "Beads") {
       out.names = ((p.names ?? []) as unknown[]).map((n) => { const s = span(n, r.id); return s && { text: textOf(words, s).replace(/[?!.,"”]+$|('s|’s)$/g, "").replace(/('s|’s)$/, ""), from: s[0], to: s[1] }; }).filter(Boolean);
@@ -530,6 +548,12 @@ export function check(program: string, words: Word[], { loud = null, duration = 
       // take a laugh that follows directly; without a laugh it is not gold
       if (words[out.to + 1]?.kind === "sound" && /laugh|chuckl|giggl/i.test(words[out.to + 1].t)) out.to++;
       if (!words.slice(out.from, out.to + 1).some((w) => /\[.*(laugh|chuckl|giggl)/i.test(w.t))) { dropped.push({ id: r.id, why: "no laugh in it", text: textOf(words, words0) }); continue; }
+      // fix: gold is the laugh and the sentence that set it up, not the whole story before it
+      let laugh = -1;
+      for (let i = out.from; i <= out.to; i++) if (/\[.*(laugh|chuckl|giggl)/i.test(words[i].t)) { laugh = i; }
+      const set = laugh > out.from ? startOf(words, laugh - 1) : out.from;
+      if (set > out.from) out.from = set;
+      out.to = Math.max(laugh, out.from);
     }
     if (timed) {
       Object.assign(out, { cut: cut(words, [out.from, out.to], loud, duration), voice: [words[out.from].a, words[out.to].b] });

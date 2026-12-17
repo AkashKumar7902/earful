@@ -1,0 +1,5 @@
+root = Note([people, day])
+people = Beads([15, 22], $people, [[16, 16], [18, 18]], @Names($people, "is", "are") + " coming too.", "Just me coming.")
+day = Slide([30, 37], $day, "day", @Say($day) + " is best for me.", [[38, 39]])
+$people = null
+$day = null

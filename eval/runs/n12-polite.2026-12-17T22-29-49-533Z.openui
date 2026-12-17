@@ -1,0 +1,4 @@
+root = Note([lift, appt])
+lift = Fork([15, 28], $lift, "I can run you to the hospital on Thursday.", "I'm sorry, I can't run you to the hospital.")
+appt = Keep([29, 35])
+$lift = null

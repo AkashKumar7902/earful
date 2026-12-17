@@ -1,0 +1,4 @@
+root = Note([glasses, boots_time])
+glasses = Keep([1, 21])
+boots_time = Slide([22, 28], $boots_time, "time", "I can get to Boots at " + @Say($boots_time) + " tomorrow.", [[29, 31]], [5, 10])
+$boots_time = null

@@ -1,0 +1,2 @@
+root = Note([dog])
+dog = Gold([0, 35])

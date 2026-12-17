@@ -20,7 +20,8 @@ import { link, remove, slot, upload } from "../lib/server/monid.ts";
 import { stamp } from "../lib/server/note.ts";
 import { write } from "../lib/server/write.ts";
 
-type Entry = { id: string; name: string; from: string; hours?: string };
+// program: a screen written later than the folder's own, used instead of it (the landlord's first failed a newer check)
+type Entry = { id: string; name: string; from: string; hours?: string; program?: string };
 const ROOT = path.resolve(import.meta.dirname, ".."), LIST = path.join(ROOT, "scripts/samples.json"), OUT = path.join(ROOT, "public/samples");
 const list: Entry[] = fs.existsSync(LIST) ? JSON.parse(fs.readFileSync(LIST, "utf8")) : [];
 
@@ -67,7 +68,7 @@ async function build(e: Entry) {
   const hearing = stt.cost ?? (stt.billing?.reportedCost?.value ?? 0) / 1e6;
 
   // the screen, written once and kept
-  const programFile = path.join(src, "program.openui"), date = new Date();
+  const programFile = e.program ? path.resolve(ROOT, e.program) : path.join(src, "program.openui"), date = new Date();
   if (!fs.existsSync(programFile)) {
     const w = await write(words, { loud: env.loud, duration: prep.duration, date, signal: new AbortController().signal });
     if (!w.ok) throw Error(`${e.id}: not written (${w.why}): ${w.reasons.join(" | ")}`);
