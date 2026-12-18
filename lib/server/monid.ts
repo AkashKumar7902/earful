@@ -2,8 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const BASE = "https://api.monid.ai/v1";
-const key = () => {
+export const BASE = "https://api.monid.ai/v1";
+export const key = () => {
   const k = process.env.MONID_API_KEY;
   if (!k) throw new MonidError("no MONID_API_KEY", 0);
   return k;
@@ -12,6 +12,8 @@ export class MonidError extends Error {
   http: number; code?: string;
   constructor(message: string, http: number, code?: string) { super(message); this.http = http; this.code = code; }
 }
+// The day's budget (or the wallet) said no: a run Monid blocked comes back 200 with status BLOCKED, an empty wallet as 402.
+export const refused = (e: unknown) => e instanceof MonidError && (e.code === "BLOCKED" || e.http === 402);
 export type Run<T = unknown> = {
   runId: string; status: string; output: T; ms: number;
   providerResponse?: { httpStatus?: number };

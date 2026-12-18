@@ -14,13 +14,13 @@ export function visitorOf(headers: Headers) {
   return full.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, "")).join(":") + "::/64";
 }
 
-// Counts one use of `what` ("note", "share") and says whether it is allowed.
-export function allow(visitor: string, what: string) {
+// Counts one use of `what` ("note", "sent", "share") and says whether it is allowed.
+export function allow(visitor: string, what: string, daily = DAILY) {
   const day = new Date().toISOString().slice(0, 10);
   if (day !== today) { seen.clear(); today = day; } // yesterday's counts are never read again
   const key = what + " " + visitor, s = seen.get(key);
   if (!s || s.day !== day) { seen.set(key, { day, n: 1 }); return true; }
-  if (s.n >= DAILY) return false;
+  if (s.n >= daily) return false;
   s.n++;
   return true;
 }

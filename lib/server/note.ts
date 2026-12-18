@@ -7,13 +7,15 @@ import { dayOf, type CheckedPiece } from "../contract/check.ts";
 import { clips, envelope, roomTone, type Envelope } from "../contract/envelope.ts";
 import type { NoteEvent, Plain, SlidePiece, WireClip, WirePiece } from "../contract/types.ts";
 import { peakDb, prepare } from "./audio.ts";
-import { hear } from "./hear.ts";
+import { within } from "./budget.ts";
+import { capFor, hear } from "./hear.ts";
 import { areaOf, hoursFor, kindNear } from "./hours.ts";
-import { link, remove, slot, upload } from "./monid.ts";
+import { link, refused, remove, slot, upload } from "./monid.ts";
 import { allow } from "./visitors.ts";
 import { write } from "./write.ts";
 
 export const BIGGEST = 4_000_000; // bytes, the most a note may weigh when it arrives
+const SENT_DAILY = 30; // notes a visitor may send to be converted in a day, heard or not: ffmpeg is the server's own time
 const M4A_CAP = 4_000_000; // 5:00 at 64 kb/s is about 2.4 MB
 const QUIET_DB = -50;
 
@@ -31,6 +33,7 @@ type Job = { read: () => Promise<Uint8Array>; headers: Headers; visitor: string;
 export async function makeNote({ read, headers, visitor, signal, send }: Job) {
   const t0 = Date.now(), marks: string[] = [], mark = (s: string) => marks.push(`${s} ${((Date.now() - t0) / 1000).toFixed(2)}`);
   const file = `notes/${stamp()}.m4a`;
+  if (!allow(visitor, "sent", SENT_DAILY)) { send({ e: "plain", why: "spent" }); send({ e: "end" }); return; }
   signal.addEventListener("abort", () => mark("gone"), { once: true });
   // asked for before the body is even read: it takes a few seconds and needs no bytes
   const slotP = slot(file, M4A_CAP, signal).finally(() => mark("slot"));
@@ -52,6 +55,7 @@ export async function makeNote({ read, headers, visitor, signal, send }: Job) {
     lineP.catch(() => {}); // awaited below on every path but a visitor leaving mid-hearing, where it must not crash the process
     if (peakDb(prep.pcm8) < QUIET_DB) { await lineP; return plain("quiet"); }
     if (!allow(visitor, "note")) { await lineP; return plain("spent"); }
+    if (!(await within(capFor(prep.duration), signal))) { await lineP; return plain("spent"); } // the day's budget, in Monid
 
     // hearing: slot, upload, link, Scribe
     let heard;
@@ -63,7 +67,7 @@ export async function makeNote({ read, headers, visitor, signal, send }: Job) {
       heard = await hear(audioUrl, prep.duration, signal); mark("heard");
     } catch (e) {
       if (signal.aborted) return;
-      console.error("[note] hearing", (e as Error).message); await lineP; return plain("unheard");
+      console.error("[note] hearing", (e as Error).message); await lineP; return plain(refused(e) ? "spent" : "unheard");
     } finally {
       if (parked) parked = remove(file).then(() => mark("removed")); // as soon as it has been heard, or failed to be
     }

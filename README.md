@@ -90,6 +90,16 @@ npm run types   # the type check
 npm run build && npm start
 ```
 
+**The day's spend has a hard cap in Monid.** A note is heard only while the Monid workspace has an active budget by the hour or the day with room left for it (`lib/server/budget.ts`). Monid holds every run's `maxCost` against that budget and blocks a run that would pass it, on every running instance at once, so a day can never cost more than its limit. With no active budget every note you bring stays a plain bubble. Turn it on once, in Monid's dashboard or with a key that holds `controls:update`:
+
+```sh
+curl -s https://api.monid.ai/v1/controls/workspace/budgets -H "authorization: Bearer $KEY"     # its budgetControlId
+curl -s -X PATCH https://api.monid.ai/v1/controls/workspace/budgets/<budgetControlId> \
+  -H "authorization: Bearer $KEY" -H "content-type: application/json" -d '{"limitAmount": 0.5, "status": "ACTIVE"}'
+```
+
+$0.50 a day is about 25 five-minute notes, or about 80 of a minute and a half. The key the app runs with must be able to read budgets (`controls:read`).
+
 The three sample notes open with no keys: their screens were written when they were first heard and are saved in `public/samples/`. Without keys, a note you bring plays as a plain bubble.
 
 `npm run sample -- <id> <recording> --name <Name>` adds a real recording as a sample: heard through Monid and written once, with what came back kept in `recordings/<id>/` so a rebuild never pays twice. `/lab`, in development only, shows the data layer bare. Set `EARFUL_KEEP` to a folder to save every paid answer while developing; unset, nothing is written.
@@ -112,5 +122,5 @@ The three voices on the page, Mum, Keith and Grandad, are invented scripts read 
 - The iPhone route (the Shortcut, the share sheet, her voice with the silent switch on) has not been checked on a real iPhone. On Android there is no share target yet: pick or drop the file.
 - A place's hours need to know roughly where the visitor is, which comes from Vercel's location headers. Run locally there is no lookup, and none of the samples shows the place's wall.
 - A choice between three things has no piece, so it is left out. A second note from the same person does not yet change the first one's screen.
-- Ten notes a day per visitor are counted in memory, so on Vercel each running instance counts on its own.
+- Ten heard notes a day per visitor (and thirty sent) are counted in memory, so on Vercel each running instance counts on its own. The day as a whole is held by the Monid budget.
 - Monid's CDN keeps serving a link it already served until the link expires, an hour at most, even after the sound is removed.
