@@ -70,7 +70,7 @@ function begin(stage: HTMLElement) {
     const said = document.getElementById("said"), say = (t?: string | null) => { if (said && t) said.textContent = t; };
     engine.on("show", ({ piece }) => say(piece.text));
     engine.on("answer", ({ sentence }) => say(sentence));
-    engine.on("sent", ({ how }) => say(how === "copied" ? "Copied" : null));
+    engine.on("sent", ({ how }) => say(how === "copied" ? "Copied" : "Sent"));
     // a note shared from the phone (the iPhone Shortcut opens /?shared=<id>)
     const shared = new URLSearchParams(location.search).get("shared");
     if (shared) {

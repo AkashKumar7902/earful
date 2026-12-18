@@ -303,9 +303,10 @@ export function railFor(unit: "time" | "day", walls: Limit[], date = new Date())
   return out;
 }
 // days are compared inside the next seven days, so pass their order on the rail
-export function allowed(walls: Limit[], value: string, rail: string[] = DAYS) {
+export function allowed(walls: (Limit & { by?: Wall["by"] })[], value: string, rail: string[] = DAYS) {
   const n = (v: string) => (/:/.test(v) ? minutes(v) : rail.indexOf(v));
-  return walls.every((w) => (w.side === "before" ? n(value) >= n(w.at) : w.side === "after" ? n(value) <= n(w.at) : value !== w.at));
+  // a place is shut at its closing time: the last stop is the one before it. Her own "by five" still has five in it
+  return walls.every((w) => (w.side === "before" ? n(value) >= n(w.at) : w.side === "after" ? (w.by === "place" ? n(value) < n(w.at) : n(value) <= n(w.at)) : value !== w.at));
 }
 
 // ---- 3. a sentence may only carry names and numbers she said ----
