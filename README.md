@@ -1,55 +1,116 @@
 # Earful
 
-Someone sent you a long voice note. Earful lifts out the few seconds that need something from you, in their own voice, and you answer each with a thumb.
+Someone sent you a long voice note: Earful lifts out the few seconds that need something from you, in their own voice, and you answer each with a thumb.
+
+<p align="center"><img src="docs/earful.gif" width="360" alt="Mum's 4:03 voice note on a phone. One pull brings it down to the five seconds that ask something, and four answers become one reply."></p>
+
+## What it is
+
+You bring a voice note: hold the empty bubble and talk, pick or drop a file, or send it from WhatsApp through an iPhone Shortcut.
+Her voice lies on the page as one line; the bright stretches are the moments she is waiting for you.
+One pull and 4:03 falls to the seconds that matter; each question plays in her voice with its answers ready under your thumb.
+Your answers build one reply in her order, and Send hands it to the share sheet (on a laptop, copies it); her laughs and what to remember stay on her line.
+
+## How OpenUI does the work
+
+Earful's screen is an OpenUI Lang program. The model writes one program per note, once, and from then on everything you do is OpenUI state and evaluation, with no further model call.
+
+**The library** (`lib/contract/library.ts`) has a root, `Note`, and five pieces:
+
+| Piece | For |
+|---|---|
+| `Fork` | an ask with two answers: yes or no, this or that |
+| `Slide` | an ask for a time or a day, with her limits (and a place's hours) as walls on the rail |
+| `Beads` | an ask about which people are coming |
+| `Keep` | something to remember, nothing to answer |
+| `Gold` | a moment she laughs |
+
+Her words are never text in the program. They are spans of word ids (`[36, 39]`) into what was heard, so what you see and hear of her is exactly what she said. The library also has two functions, `@Say` and `@Names`, and they are the only way a time, a day or a name gets into one of your sentences. OpenUI's `generateSystemPrompt` turns the library into the model's instructions, with Earful's rules and a made-up example added (`lib/contract/prompt.ts`). The prompt stays on the server.
+
+**A real program.** This is what the model wrote for Keith, the landlord, a 37-second note:
+
+```
+root = Note([day, home, key_option, boiler_info, cost_info])
+day = Slide([36, 39], $day, "day", @Say($day) + " suits me.", [[32, 34]])
+home = Fork([41, 44], $home, "I'll be in.", "I'll be out.")
+key_option = $home == "b" ? Fork([48, 66], $key_option, "Please let him in yourself.", "I'll leave my key next door with Brenda.") : null
+boiler_info = Keep([10, 13])
+cost_info = Keep([68, 72])
+$day = null
+$home = null
+$key_option = null
+```
+
+`[36, 39]` is "which day suits you?" and `[32, 34]` is "not before Wednesday.", which becomes a wall on the rail of days. `[41, 44]` is "will you be in?". `[48, 66]` is "shall I let him in myself, or will you leave your key next door with Brenda at number twelve?". The two Keeps are "It's due its service." and "forty-five pounds, and it's paid."
+
+- **State.** Every ask has its own `$variable`, declared `null`. Your answer is that variable: the piece reads it with `useStateField` and your thumb sets it. `onStateUpdate` keeps the answers in the browser (IndexedDB), and they come back as `initialState` after a reload.
+- **Branches.** `key_option` exists only while `$home == "b"`. Say you'll be out and his second question grows on the page; change your mind and it goes. OpenUI's own evaluation decides, not code of ours.
+- **Functions.** `@Say($day)` turns `"friday"` into "Friday" and `"16:00"` into "four". In Mum's note, `"I can get to Hazelwood at " + @Say($bench) + " on Saturday."` with the bead on four becomes "I can get to Hazelwood at four on Saturday." `@Names($who, "is", "are")` gives "Nell's coming."
+- **Rendering.** `lib/client/screen.tsx` hands each note's program to OpenUI's `Renderer` with the library. Its components draw nothing. Each one puts a holder for its piece (its variable, its value, its evaluated sentence) on a bridge, and a canvas engine (`lib/ui/`) draws the piece and takes the touch. So a piece stands on the page only while the Renderer renders it, and the sentence in your reply is the one the Renderer worded.
+
+**The guards** (`lib/contract/check.ts`). The model is not trusted with anything that matters. Before a program reaches the page, code parses it with OpenUI's parser and evaluates it with OpenUI's evaluator for every branch, then:
+
+- every span must point at real words, and every ask needs its own `$variable`;
+- a question she answers herself, takes back ("forget that"), says to someone with her, or tells inside a story is dropped;
+- a sentence may only use names, places and numbers she said, a Slide's sentence must carry `@Say` and no time or day of its own, and a Fork's two ends must differ;
+- her limits are read into walls by code, a choice between three things is not a Fork, a Keep over twelve words is dropped, a Gold needs a laugh, and no two asks share a word;
+- the number on screen is added up by code from the cuts, never by the model.
+
+The model gets two tries at most: a refused program goes back once with the reasons, or a second try starts beside the first after 8 s. If neither passes, the note stays a plain bubble that plays. On sixteen test notes, one call each, 14 screens passed on the first try, 20 of 23 asks were found and none of 26 decoys was lifted; the full results and the weak spots are in [docs/understanding.md](docs/understanding.md).
+
+## How Monid does the hearing and the place hours
+
+Every outside call except the model goes through one Monid key, as `POST https://api.monid.ai/v1/run` with a provider, an endpoint and a `maxCost`, followed at `/v1/runs/{id}` until it ends (`lib/server/monid.ts`).
+
+| Job | Monid run | Cost, from the bill |
+|---|---|---|
+| Park the sound for hearing | `sfs` `/put` (an upload slot, asked for as the request starts), `/cat` (a link), `/rm`, `/ls` | free |
+| Hear it | `elevenlabs` `/v1/speech-to-text` with `tag_audio_events: true` | $0.22 an hour of audio |
+| A place's hours | `litescrape` `/google/maps` | $0.00015 a lookup |
+
+Scribe returns every word with its start and end time, and her laughs and sighs as timed events. That is what lets Earful cut her own voice to the word and find the laughs. The sound is removed from Monid's store as soon as it has been heard, and `maxCost` is sized to the note's length, so a run cannot cost more than that note should.
+
+When a time question names a place ("what time can you get to Hazelwood?"), the server asks Google Maps through Monid for that place near the visitor, on the day she means. If the listings whose names hold her words agree on that day's hours, the opening and closing times stand on the rail as a second wall, beside hers.
+
+**A 4:37 note.** The hearing bills are exact to the second: 37 s cost $0.002261, 1:58 cost $0.007211 and Mum's 4:03 cost $0.01485, all $0.22 an hour. A 4:37 note is 277 s, so $0.0169 to hear, plus $0.00015 if it names a place: under two cents. The file store is free and the model is a free one. Hearing takes 4 to 7 s, writing the screen 2 to 4 s, and her voice plays from the first tap while it happens.
 
 ## Run it
 
-```sh
-npm install                                      # ffmpeg-static downloads its binary here
-ln -s <folder with the keys>/.env .env.local     # THESYS_API_KEY, MONID_API_KEY
-npm run dev                                      # then open /
-```
-
-`npm run types` is the type check. `/lab`, a bare page over the data layer, answers in development only.
-
-## The page
-
-`/` is the whole product: `app/earful.tsx` joins three parts.
-
-- `lib/ui/draw/` draws (two canvases with her words between them) and `lib/ui/engine/` decides geometry, gestures, timing and sound. Plain ES modules, loaded in the browser only. Fonts and their licences are in `public/fonts/`.
-- `lib/client/notebook.ts` keeps every note in IndexedDB and runs a brought note's stream from `/api/note`; the engine is told of each change at once (`engine.sync`).
-- `lib/client/screen.tsx` gives each ready note's program to OpenUI's `Renderer` with Earful's library. The library's components draw nothing; each puts its piece in the engine's bridge. A piece stands only while OpenUI renders it (the landlord's second question is `$home == "b" ? Fork(...) : null`), answers are OpenUI's `$variables`, the engine answers through them, and the sentences are worded by `@Say` and `@Names`. See `lib/ui/engine/README.md`.
-
-Where the visitor was (the open note, pulled or not, the open piece) is kept in `localStorage`, so a reload lands there. The look, piece by piece, is written down in burn-the-chat `v2/ui/DESIGN.md`.
-
-## Samples
-
-`public/samples/<id>/` holds the exact note the page loads (`note.json`) and its sounds. They are built by one script from the sources listed in `scripts/samples.json`:
+Node 24 or later. Two keys in `.env.local`, which git ignores:
 
 ```sh
-npm run sample                                          # rebuild all
-npm run sample -- mum ~/recordings/mum.m4a --name Mum   # a real recording: heard and written once, kept in recordings/mum/
-npm run sample -- mum <folder> --hours maps.json        # a folder with note.m4a, stt.json, program.openui; a saved place answer
+THESYS_API_KEY=...   # the model (google/gemini-3.6-flash-free through Thesys)
+MONID_API_KEY=...    # hearing, the file store, the place's hours
 ```
 
-## Server
+```sh
+npm install     # ffmpeg-static downloads its binary here
+npm run dev     # then open http://localhost:3000
+npm run types   # the type check
+npm run build && npm start
+```
+
+The three sample notes open with no keys: their screens were written when they were first heard and are saved in `public/samples/`. Without keys, a note you bring plays as a plain bubble.
+
+`npm run sample -- <id> <recording> --name <Name>` adds a real recording as a sample: heard through Monid and written once, with what came back kept in `recordings/<id>/` so a rebuild never pays twice. `/lab`, in development only, shows the data layer bare. Set `EARFUL_KEEP` to a folder to save every paid answer while developing; unset, nothing is written.
 
 | Route | Does |
 |---|---|
-| `POST /api/note` | Body: the sound, raw, at most 4 MB and 5:00. Answer: one JSON object per line: `sound`, `line`, `heard`, `screen`, `hours`, `plain`, `end` (types in `lib/contract/types.ts`). |
-| `POST /api/share` | For the iPhone Shortcut: a form field `file` (or the raw body). Parks the sound in Monid's file store and answers `{ "url": "https://<host>/?shared=<id>" }`. |
-| `GET /api/share/:id` | Hands the parked sound over once and removes it. |
+| `POST /api/note` | The sound, raw, at most 4 MB and 5:00. Answers one JSON object per line as each part is ready: `sound`, `line`, `heard`, `screen`, `hours`, `plain`, `end` (`lib/contract/types.ts`) |
+| `POST /api/share` | For the iPhone Shortcut: a form field `file`. Parks the sound and answers `{ "url": "https://<host>/?shared=<id>" }` |
+| `GET /api/share/:id` | Hands the parked sound over once and removes it |
 
-The Shortcut: Show in Share Sheet (Media, Files) · Get Contents of URL, POST, Request Body Form, a File field `file` = Shortcut Input · Get Dictionary Value `url` · Open URLs.
+The Shortcut: Show in Share Sheet (Media, Files), then Get Contents of URL (POST, Request Body Form, a File field `file` set to Shortcut Input), Get Dictionary Value `url`, Open URLs.
 
-Hearing is ElevenLabs Scribe through Monid; the screen is written by the free Gemini model through Thesys, then checked by code (`lib/contract/check.ts`). When the day's free calls are spent, a note stays a plain bubble that plays.
+Her voice goes to ElevenLabs (through Monid) to be heard, and the words she said go to Thesys and the model to be written; the server keeps nothing, and your notes and answers stay in your browser.
 
-## Understanding
+The three voices on the page, Mum, Keith and Grandad, are invented scripts read by a synthetic voice.
 
-`eval/notes.json` holds labelled test notes, `eval/score.ts` scores them (`guards` and `score` are free; `run` makes real model calls, capped at 16 in `eval/runs/log.jsonl`), and `eval/earlier.ts` replays earlier notes and stored programs for free. Results: `docs/understanding.md`.
+## What is not finished
 
-## Limits worth knowing
-
-- The ten notes a day per visitor are counted in memory, so on Vercel each running instance counts on its own.
-- A place's hours are looked up near where the visitor's connection comes from (Vercel's `x-vercel-ip-*` headers). Running locally there is no such area, so no lookup.
-- Monid removes a sound as soon as it has been heard, but its CDN keeps serving a link it already served until the link expires, an hour at most. Parked shares older than an hour are swept when the server next runs.
+- Every test note so far is written text or a synthetic voice. No real person's voice note has been through it yet.
+- The iPhone route (the Shortcut, the share sheet, her voice with the silent switch on) has not been checked on a real iPhone. On Android there is no share target yet: pick or drop the file.
+- A place's hours need to know roughly where the visitor is, which comes from Vercel's location headers. Run locally there is no lookup, and none of the samples shows the place's wall.
+- A choice between three things has no piece, so it is left out. A second note from the same person does not yet change the first one's screen.
+- Ten notes a day per visitor are counted in memory, so on Vercel each running instance counts on its own.
+- Monid's CDN keeps serving a link it already served until the link expires, an hour at most, even after the sound is removed.
