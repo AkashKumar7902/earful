@@ -22,7 +22,7 @@ body { touch-action: manipulation; }
 .type > * { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; font-variant-numeric: tabular-nums; letter-spacing: -0.005em; text-wrap: balance; }
 .type b { font-weight: 700; }
 /* the blank in a sentence not yet finished: a rule on the baseline, about a word wide, in the sentence's own ink */
-.type i.blank { display: inline-block; width: 2.3em; height: 0.1em; margin: 0 0.08em; background: currentColor; vertical-align: baseline; }
+.type i.blank { display: inline-block; width: 2em; height: 0.1em; margin: 0 0.08em; background: currentColor; vertical-align: baseline; }
 /* her words: Besley Italic at a label's weight, so it reads as her voice printed and not as a magazine */
 .type > .her { font-family: "Hers", serif; font-style: italic; font-weight: 620; letter-spacing: -0.01em; }
 /* the one blank: 44 px to the touch, a short line in the tape's colour that turns to ink when it is being written on */
