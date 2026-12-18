@@ -383,20 +383,29 @@ export function isAnswered(p: Piece, answers: Answers) {
 }
 // fix: the names pushed away are said too, so "Sam's coming." never leaves Nell hanging
 const withOthers = (s: string, others: string[]) => !others.length ? s : `${/[.!?]$/.test(s) ? s : s + "."} Not ${others.join(" or ")}.`;
-// Every sentence a piece can send is worked out once, by the OpenUI evaluator, so an answer is a lookup:
-// Fork { a, b } · Slide { "16:00": ... } one per stop · Beads { "": none, "Maria,Tom": ... } one per choice of names
+// The sentence a piece sends for one answer, from its props as OpenUI evaluated them with that answer in its state: a Slide's
+// `says` is worded by @Say($var), Beads' by @Names($var). A Fork's ends are plain strings, checked once (ends.says). The page
+// calls this with the Renderer's props; sentencesOf below with the evaluator's, so the two can never word it differently.
+export function sentenceFrom(p: Ask, props: Props, value: unknown): string {
+  if (p.type === "Fork") return p.ends[value as "a" | "b"].says;
+  if (p.type === "Slide") return String(props.says);
+  const v = (value ?? {}) as Record<string, boolean>, yes = p.names.filter((n) => v[n.text]);
+  return yes.length ? withOthers(String(props.says), p.names.filter((n) => !v[n.text]).map((n) => n.text)) : p.none;
+}
+// Every sentence a piece can send is worked out once, by the OpenUI evaluator, so a choice under the thumb can show its
+// sentence before it is made: Fork { a, b } · Slide { "16:00": ... } one per stop · Beads { "": none, "Maria,Tom": ... }
 function sentencesOf(parsed: Parsed, p: Ask): Record<string, string> {
   const at = (v: unknown) => {
     const r = evaluateWith(parsed, { ...(p.when ? { [p.when.var]: p.when.is } : {}), [p.var!]: v });
     const el = r.pieces.find((e) => (e.props.value as { target?: string })?.target === p.var);
     return el!.props as Props;
   };
-  if (p.type === "Fork") return { a: p.ends.a.says, b: p.ends.b.says };
-  if (p.type === "Slide") return Object.fromEntries(p.rail.map((v) => [v, at(v).says]));
+  if (p.type === "Fork") return { a: sentenceFrom(p, {}, "a"), b: sentenceFrom(p, {}, "b") };
+  if (p.type === "Slide") return Object.fromEntries(p.rail.map((v) => [v, sentenceFrom(p, at(v), v)]));
   const out: Record<string, string> = { "": p.none };
   for (let m = 1; m < 1 << p.names.length; m++) {
     const v: Record<string, boolean> = {}; p.names.forEach((n, i) => (v[n.text] = !!(m & (1 << i))));
-    out[p.names.filter((n) => v[n.text]).map((n) => n.text).join(",")] = withOthers(at(v).says, p.names.filter((n) => !v[n.text]).map((n) => n.text));
+    out[p.names.filter((n) => v[n.text]).map((n) => n.text).join(",")] = sentenceFrom(p, at(v), v);
   }
   return out;
 }

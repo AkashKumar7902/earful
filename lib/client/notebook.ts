@@ -43,10 +43,13 @@ async function open() {
 }
 
 type SampleEntry = { id: string; person: { id: string; name: string } };
+// A sample thrown off the shelf stays thrown: samples come from /samples on every load, so the device remembers which went.
+const THROWN = "earful.thrown";
+const thrown = (): string[] => { try { return JSON.parse(localStorage.getItem(THROWN) ?? "[]"); } catch { return []; } };
 async function loadSamples(stored: Note[]): Promise<Note[]> {
   const r = await fetch("/samples/index.json", { cache: "no-cache" }).catch(() => null);
   if (!r?.ok) return [];
-  const list = (await r.json()) as SampleEntry[];
+  const gone = thrown(), list = ((await r.json()) as SampleEntry[]).filter((s) => !gone.includes(s.id));
   // a sample that does not arrive is left out; the notes on this device still open
   const loaded = await Promise.all(list.map(async ({ id }) => {
     const base = `/samples/${id}/`;
@@ -72,6 +75,7 @@ function mergePeople(stored: Person[], samples: Note[]): Person[] {
 }
 
 // ---- a note nobody has heard ----
+// Resolves to its id as soon as it is on the list (and every listener has seen it); hearing and writing go on after.
 export async function bring(sound: Blob, source: Exclude<Source, "sample">) {
   await load(); // loading replaces the list, so a note brought before it ends would vanish and its answer be lost
   const id = "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -83,9 +87,10 @@ export async function bring(sound: Blob, source: Exclude<Source, "sample">) {
     program: "", pieces: [], holds: false, seconds: 0, hours: null, cost: { hearing: 0, hours: 0 }, answers: {}, back: [], kept: [], sentAt: null,
   };
   put(note);
-  await saveNote(note, { original: sound });
-  if (state.notes.filter((n) => n.source !== "sample").length === 1) void navigator.storage?.persist?.();
-  await run(id, sound);
+  void saveNote(note, { original: sound }).catch((e) => console.error(e)).then(() => {
+    if (state.notes.filter((n) => n.source !== "sample").length === 1) void navigator.storage?.persist?.();
+    return run(id, sound);
+  });
   return id;
 }
 async function resume(id: string) {
@@ -155,6 +160,7 @@ export async function nameSomeone(p: Person) {
   emit();
 }
 export async function forget(id: string) {
+  if (find(id)?.source === "sample") localStorage.setItem(THROWN, JSON.stringify([...new Set([...thrown(), id])]));
   running.get(id)?.abort();
   urls.get(id)?.forEach((u) => URL.revokeObjectURL(u)); urls.delete(id);
   state = { ...state, notes: state.notes.filter((n) => n.id !== id) };
