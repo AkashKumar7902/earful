@@ -45,7 +45,7 @@ $key_option = null
 
 - **State.** Every ask has its own `$variable`, declared `null`. Your answer is that variable: the piece reads it with `useStateField` and your thumb sets it. `onStateUpdate` keeps the answers in the browser (IndexedDB), and they come back as `initialState` after a reload.
 - **Branches.** `key_option` exists only while `$home == "b"`. Say you'll be out and his second question grows on the page; change your mind and it goes. OpenUI's own evaluation decides, not code of ours.
-- **Functions.** `@Say($day)` turns `"friday"` into "Friday" and `"16:00"` into "four". In Mum's note, `"I can get to Hazelwood at " + @Say($bench) + " on Saturday."` with the bead on four becomes "I can get to Hazelwood at four on Saturday." `@Names($who, "is", "are")` gives "Nell's coming."
+- **Functions.** `@Say($day)` turns `"friday"` into "Friday" and `"16:00"` into "four". In Mum's note, `"I'll be at Tong on Saturday at " + @Say($when) + "."` with the bead on half past four becomes "I'll be at Tong on Saturday at half past four." `@Names($who, "is", "are")` gives "Nell's coming."
 - **Rendering.** `lib/client/screen.tsx` hands each note's program to OpenUI's `Renderer` with the library. Its components draw nothing. Each one puts a holder for its piece (its variable, its value, its evaluated sentence) on a bridge, and a canvas engine (`lib/ui/`) draws the piece and takes the touch. So a piece stands on the page only while the Renderer renders it, and the sentence in your reply is the one the Renderer worded.
 
 **The guards** (`lib/contract/check.ts`). The model is not trusted with anything that matters. Before a program reaches the page, code parses it with OpenUI's parser and evaluates it with OpenUI's evaluator for every branch, then:
