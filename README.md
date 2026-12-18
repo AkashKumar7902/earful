@@ -7,10 +7,20 @@ Someone sent you a long voice note. Earful lifts out the few seconds that need s
 ```sh
 npm install                                      # ffmpeg-static downloads its binary here
 ln -s <folder with the keys>/.env .env.local     # THESYS_API_KEY, MONID_API_KEY
-npm run dev                                      # then open /lab
+npm run dev                                      # then open /
 ```
 
-`/lab` is a bare page that drives the data layer; the finished interface replaces it. `npm run types` is the type check.
+`npm run types` is the type check. `/lab`, a bare page over the data layer, answers in development only.
+
+## The page
+
+`/` is the whole product: `app/earful.tsx` joins three parts.
+
+- `lib/ui/draw/` draws (two canvases with her words between them) and `lib/ui/engine/` decides geometry, gestures, timing and sound. Plain ES modules, loaded in the browser only. Fonts and their licences are in `public/fonts/`.
+- `lib/client/notebook.ts` keeps every note in IndexedDB and runs a brought note's stream from `/api/note`; the engine is told of each change at once (`engine.sync`).
+- `lib/client/screen.tsx` gives each ready note's program to OpenUI's `Renderer` with Earful's library. The library's components draw nothing; each puts its piece in the engine's bridge. A piece stands only while OpenUI renders it (the landlord's second question is `$home == "b" ? Fork(...) : null`), answers are OpenUI's `$variables`, the engine answers through them, and the sentences are worded by `@Say` and `@Names`. See `lib/ui/engine/README.md`.
+
+Where the visitor was (the open note, pulled or not, the open piece) is kept in `localStorage`, so a reload lands there.
 
 ## Samples
 
