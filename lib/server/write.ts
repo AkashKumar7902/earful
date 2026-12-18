@@ -1,7 +1,7 @@
 // Writing the screen: the free Gemini model through Thesys, our own system prompt, then the check.
 // Tried twice at most: a second attempt starts beside the first after 8 s, or at once (with the reason) when the
 // first fails its check. The first that passes wins. When the day's free calls are spent the note stays plain.
-import { MODEL, numbered, systemPrompt } from "../contract/library.ts";
+import { MODEL, numbered, systemPrompt } from "../contract/prompt.ts";
 import { check, type Checked } from "../contract/check.ts";
 import type { Word } from "../contract/types.ts";
 import { keep } from "./monid.ts";
