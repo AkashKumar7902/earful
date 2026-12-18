@@ -70,7 +70,7 @@ Every outside call except the model goes through one Monid key, as `POST https:/
 
 Scribe returns every word with its start and end time, and her laughs and sighs as timed events. That is what lets Earful cut her own voice to the word and find the laughs. The sound is removed from Monid's store as soon as it has been heard, and `maxCost` is sized to the note's length, so a run cannot cost more than that note should.
 
-When a time question names a place ("what time can you get to Hazelwood?"), the server asks Google Maps through Monid for that place near the visitor, on the day she means. If the listings whose names hold her words agree on that day's hours, the opening and closing times stand on the rail as a second wall, beside hers.
+When a time question names a place ("what time can you get here?" while she is at Tong Garden Centre), the server asks Google Maps through Monid for that place near the visitor, on the day she means. If the listings whose names hold her words agree on that day's hours, the opening and closing times stand on the rail as a second wall, beside hers.
 
 **A 4:37 note.** The hearing bills are exact to the second: 37 s cost $0.002261, 1:58 cost $0.007211 and Mum's 4:03 cost $0.01485, all $0.22 an hour. A 4:37 note is 277 s, so $0.0169 to hear, plus $0.00015 if it names a place: under two cents. The file store is free and the model is a free one. Hearing takes 4 to 7 s, writing the screen 2 to 4 s, and her voice plays from the first tap while it happens.
 
@@ -120,7 +120,7 @@ The three voices on the page, Mum, Keith and Grandad, are invented scripts read 
 
 - Every test note so far is written text or a synthetic voice. No real person's voice note has been through it yet.
 - The iPhone route (the Shortcut, the share sheet, her voice with the silent switch on) has not been checked on a real iPhone. On Android there is no share target yet: pick or drop the file.
-- A place's hours need to know roughly where the visitor is, which comes from Vercel's location headers. Run locally there is no lookup, and none of the samples shows the place's wall.
+- A place's hours need to know roughly where the visitor is, which comes from Vercel's location headers. Run locally there is no lookup. Mum's sample carries one saved answer for Tong Garden Centre, so her slider shows the place's wall.
 - A choice between three things has no piece, so it is left out. A second note from the same person does not yet change the first one's screen.
 - Ten heard notes a day per visitor (and thirty sent) are counted in memory, so on Vercel each running instance counts on its own. The day as a whole is held by the Monid budget.
 - Monid's CDN keeps serving a link it already served until the link expires, an hour at most, even after the sound is removed.
