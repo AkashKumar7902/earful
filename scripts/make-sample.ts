@@ -10,7 +10,7 @@
 // recordings/<id>/ so a rebuild never pays twice. --hours takes a saved Google Maps answer for the Slide's place.
 import fs from "node:fs";
 import path from "node:path";
-import { check, clock, dayOf, cut, type CheckedPiece } from "../lib/contract/check.ts";
+import { addHours, check, clock, dayOf, cut, type CheckedPiece } from "../lib/contract/check.ts";
 import { clips, envelope, roomTone } from "../lib/contract/envelope.ts";
 import type { Hours, Note, Piece, Word } from "../lib/contract/types.ts";
 import { prepare } from "../lib/server/audio.ts";
@@ -103,6 +103,8 @@ async function build(e: Entry) {
     const raw = JSON.parse(fs.readFileSync(e.hours, "utf8")) as { output: Maps };
     hours = pick(raw.output, slide.id, slide.place!.text, dayOf(words, slide.from, date), null).hours;
     if (!hours) console.log(`${e.id}: the saved place answer does not match "${slide.place!.text}", no hours`);
+    // the hours stand on the rail as the place's walls, as they do when they arrive live
+    else { const i = pieces.indexOf(slide); pieces[i] = addHours(slide as Parameters<typeof addHours>[0], hours) as typeof slide; }
   }
 
   const note: Note = {

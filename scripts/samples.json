@@ -2,7 +2,8 @@
  {
   "id": "mum",
   "name": "Mum",
-  "from": "sources/mum"
+  "from": "sources/mum",
+  "hours": "sources/mum/maps.json"
  },
  {
   "id": "landlord",

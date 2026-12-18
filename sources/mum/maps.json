@@ -1,0 +1,699 @@
+{
+ "runId": "01MA2ZEVVQ2F79BB44PFP0JPVY",
+ "provider": "litescrape",
+ "endpoint": "/google/maps",
+ "tenantId": "main",
+ "status": "COMPLETED",
+ "outputSizeBytes": 18412,
+ "providerResponse": {
+  "httpStatus": 200
+ },
+ "price": {
+  "type": "PER_CALL",
+  "amount": {
+   "value": 0.00015,
+   "currency": "USD"
+  }
+ },
+ "billing": {
+  "reportedCost": {
+   "currency": "USD",
+   "value": 150,
+   "unit": "MICRO_DOLLAR"
+  }
+ },
+ "resultCount": 1,
+ "billedUnits": 1,
+ "createdAt": "2026-12-17T21:45:15.965Z",
+ "completedAt": "2026-12-17T21:45:25.082Z",
+ "hints": {
+  "retrieve the response later": "curl https://api.monid.ai/v1/runs/01MA2ZEVVQ2F79BB44PFP0JPVY -H 'Authorization: Bearer <API_KEY>'",
+  "get live foot traffic for a place": "curl -X POST https://api.monid.ai/v1/run -H 'Authorization: Bearer <API_KEY>' -H 'Content-Type: application/json' -d '{\"provider\":\"litescrape\",\"endpoint\":\"/google/maps-popular-times\",\"input\":{\"body\":<BODY>,\"queryParams\":<QUERY_PARAMS>,\"pathParams\":<PATH_PARAMS>}}'  # pass the place_id from a result",
+  "get the posts on a listing": "curl -X POST https://api.monid.ai/v1/run -H 'Authorization: Bearer <API_KEY>' -H 'Content-Type: application/json' -d '{\"provider\":\"litescrape\",\"endpoint\":\"/google/maps-posts\",\"input\":{\"body\":<BODY>,\"queryParams\":<QUERY_PARAMS>,\"pathParams\":<PATH_PARAMS>}}'  # pass the data_id from a result",
+  "get reviews for a place": "curl -X POST https://api.monid.ai/v1/run -H 'Authorization: Bearer <API_KEY>' -H 'Content-Type: application/json' -d '{\"provider\":\"litescrape\",\"endpoint\":\"/google/reviews\",\"input\":{\"body\":<BODY>,\"queryParams\":<QUERY_PARAMS>,\"pathParams\":<PATH_PARAMS>}}'  # pass the place_id or data_id from a result"
+ },
+ "output": {
+  "search_metadata": {
+   "id": "b227a12b85800e913b234694",
+   "status": "Success",
+   "created_at": "2026-12-17 21:45:19 UTC",
+   "processed_at": "2026-12-17 21:45:23 UTC",
+   "total_time_taken": 4.565,
+   "google_maps_url": "https://www.google.com/maps/search/Tong%20Garden%20Centre/@53.7938,-1.7564,60000m/?hl=en"
+  },
+  "search_parameters": {
+   "q": "Tong Garden Centre",
+   "type": "search",
+   "hl": "en",
+   "google_domain": "google.com",
+   "lat": "53.7938",
+   "lon": "-1.7564",
+   "m": "60000",
+   "gl": "gb"
+  },
+  "place_results": {
+   "title": "Tong Garden Centre",
+   "place_id": "ChIJSWD-Kc3he0gRKUflXPY6UmA",
+   "data_id": "0x487be1cd29fe6049:0x60523af65ce54729",
+   "data_cid": "6940674805526251305",
+   "reviews_link": {
+    "endpoint": "/google/reviews",
+    "queryParams": {
+     "data_id": "0x487be1cd29fe6049:0x60523af65ce54729",
+     "hl": "en"
+    }
+   },
+   "photos_link": "https://www.google.com/maps/place/@53.766121,-1.6794638,17z/data=!4m2!3m1!1s0x487be1cd29fe6049%3A0x60523af65ce54729?entry=photos",
+   "gps_coordinates": {
+    "latitude": 53.766121,
+    "longitude": -1.6794638
+   },
+   "place_id_search": {
+    "endpoint": "/google/maps",
+    "queryParams": {
+     "place_id": "ChIJSWD-Kc3he0gRKUflXPY6UmA",
+     "google_domain": "google.com",
+     "hl": "en"
+    }
+   },
+   "provider_id": "/g/1v_z3wyw",
+   "rating": 4.4,
+   "reviews": 8764,
+   "rating_summary": [
+    {
+     "stars": 1,
+     "amount": 238
+    },
+    {
+     "stars": 2,
+     "amount": 210
+    },
+    {
+     "stars": 3,
+     "amount": 694
+    },
+    {
+     "stars": 4,
+     "amount": 2122
+    },
+    {
+     "stars": 5,
+     "amount": 5500
+    }
+   ],
+   "user_reviews": {
+    "summary": [
+     {
+      "snippet": "\"Loads of stuff...Nice cafe, rapid service....big cakes....big prices.\"",
+      "thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocLMhDsP3XB89KeeDQsqz-F6cr9sGqEn6RLFNKWVlIKOyv20-A=s40-k-cc-rp-mo"
+     },
+     {
+      "snippet": "\"Ordered food and pleasantly surprised by size of portions and quality.\"",
+      "thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocJ_or7TsQIOHnDH3B-Q4FJ4h01hfwFWtI6hCV_Fwi38VNVrCw=s40-k-cc-rp-mo"
+     },
+     {
+      "snippet": "\"Nice seating and generally a fab atmosphere with polite staff.\"",
+      "thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocLqNhLbAPEJo_ql71kUHILAZ1DBozw3qoqH3qx3emffUirX2Q=s40-k-cc-rp-mo"
+     }
+    ],
+    "topics": [
+     {
+      "keyword": "play area",
+      "mentions": 391,
+      "id": "QAgpDbLMvt0"
+     },
+     {
+      "keyword": "grasshoppers",
+      "mentions": 99,
+      "id": "ABhuK9EZj3o"
+     },
+     {
+      "keyword": "mezzanine",
+      "mentions": 88,
+      "id": "0hunBOK2Z0I"
+     },
+     {
+      "keyword": "cafe",
+      "mentions": 754,
+      "id": "H_kQ49vYecw"
+     },
+     {
+      "keyword": "afternoon tea",
+      "mentions": 99,
+      "id": "BWkHY_LS0p0"
+     },
+     {
+      "keyword": "outdoor play area",
+      "mentions": 35,
+      "id": "QAgJz4LPvtw"
+     },
+     {
+      "keyword": "garden furniture",
+      "mentions": 61,
+      "id": "KdmLQJrcvtU"
+     },
+     {
+      "keyword": "santa experience",
+      "mentions": 31,
+      "id": "DfQEeA72ECc"
+     },
+     {
+      "keyword": "soft play",
+      "mentions": 57,
+      "id": "UGEZSfZKvN0"
+     },
+     {
+      "keyword": "christmas displays",
+      "mentions": 142,
+      "id": "RPWXuRy0UCY"
+     }
+    ],
+    "most_relevant": [
+     {
+      "rating": 5,
+      "description": "We visited here for the Christmas market and it was such a delight.\nI got food at the German sausage van which had fresh food and was really flavourful. My other half got the loaded potatos which he said was good but you have to pay for each topping. They classed gravy as a topping which I don't think is correct but the food was really good!\nTong always have great Christmas decorations and a lot to choose from?",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2twTlptNU1lbXhzWDFobldsSndObmhITTA0MVMzYxAB!2m1!1s0x0:0x60523af65ce54729!3m1!1s2@1:CAIQACodChtycF9oOkpNZm5MemxsX1hnWlJwNnhHM041S3c%7C%7C?hl=en",
+      "date": "3 weeks ago",
+      "date_iso8601": "2026-11-25T15:46:15Z",
+      "username": "Amy Sunderland",
+      "contributor_id": "103606346379417185884",
+      "user_review_count": 11,
+      "user_photo_count": 29,
+      "user_thumbnail": "https://lh3.googleusercontent.com/a-/ALV-UjW8wQSM6HF7KI-CwU2J6w7BWGupkdeq5PfVWBIdP_oyoSQ9vmI=s120-c-rp-mo-ba12-br100",
+      "images": [
+       {
+        "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiQf1Sj5Rk0PDTI7yoCD0fCOVh92gqnVdkoOe0p8LcxhcwMb8_75HTObQKjzN91kVPGYEcBhi-BUnQx1WDOAUeXstcAkzwSoMyQXiP_OftVghxuIgLdsnf4Sdq-1a5Ylx3xIX0fZcvXBnk=k-no"
+       },
+       {
+        "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi05A2DoZMajq1_5aj0-FSumUQsXtkLhoGR92oOFgqVbanSSga-uyEDYlKYSTAwwpM6nRgkqPsemmInAwdLN55uHeOVDBRSAPFsOUPnhpllYeJdcr523RwGmpM_eXqks1PuJtRfRrV__0ob=k-no"
+       },
+       {
+        "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8WipAcGqmFfeBjHspRr5WTtsc4QIvac4JypVH3QB4hMSMSMwtPKvB_wYnyBCpyvmfHt0eONFDG7OjuxOMsrogyZLpBZyNwGnP6666AwBXKOrkgygWv57Ukq8iQxy6Prp7jltlQi9o9eAp_rB=k-no"
+       },
+       {
+        "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhNFIgvMXNbrgEqsVDqiTZrcyK4sDiX0enLX4MLl2Lrd-YQzWFU-oCBWpCd_wvgFoeAJDFbFOWhzUWhY0LJMCtIsX0bxmu2Oa7Wiqaxu-UAxLMVwSGa0owRis3TSrpMDdK2jcj6mEwmC5E=k-no"
+       },
+       {
+        "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjacy2Z4vrexe6AC9hiJjEdhzQsYr109_-FaCoQbKAEnMUD5Y7_BxDQM2RC4S1bv3ZgnbjmQa6BmUGsQl9kasaHz3p0HhptXiKZEsXyh89HZKDk8Tub5QVDAuPTxpdj-NeM-d0GbiuYHeA=k-no"
+       },
+       {
+        "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgCUlUvJpHdl-Dm7w-q2_s2A1PV7zK2_qxNc2ry2eHexQEQ0yJdL2OIjC_BMgxBUJqqI4r-yOcii8DeWwGpEk-bHkDkvqJT4NO7dvQMaYOlffDEcjQ_Ceq-pL5zVXYHocCIAtDG_dHZfpJJ=k-no"
+       },
+       {
+        "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhwEx_eRJ1_CE14jbaOoDHAObxvQaUyuLBTmx9T7Tbfh8iCIS8lDJaxCvB5XvZHptX_RbgmGH2BI3kHA6PkdKWyC4ITVEEd-4t2ZHvx9q8FPXUMaWOfclBTcDZeTH9Rh3Ml6WI7CB4yMetA=k-no"
+       }
+      ]
+     },
+     {
+      "rating": 5,
+      "description": "We went to the garden centre to visit Santa and have a look around. Firstly the store was very festive and my little boy loved the train. We then visited the winter market, the food was extremely tasty, especially the crumble!\n\nThen onto Santa we went. From entering everyone was warm, friendly and made us feel very welcome and my little boy giddy to\nMeet Santa.\nOnce we got to Santa, all I can say is wow! What a beautiful human and wholesome experience. I’ve visited a few Santas over the years and this Santa was amazing. He was tentative, soft and engaged lots with my little boy. The nugget for me was Santa telling my little boy how parents and adults that love him work very hard and how we should always remember they are trying their best to make magic happen.\nThen finally, the toy hut, what a fabulous selection!\nThanks you for a lovely experience, we will be b ack next year!",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21GMGNWSXRVWGR1TURrd2RHNHlhMFZtWWs5b2RXYxAB!2m1!1s0x0:0x60523af65ce54729!3m1!1s2@1:CAIQACodChtycF9oOmF0cVItUXduMDkwdG4ya0VmYk9odWc%7C%7C?hl=en",
+      "date": "a week ago",
+      "date_iso8601": "2026-12-06T16:52:50Z",
+      "username": "Charlotte Cookson",
+      "contributor_id": "105463192447523860554",
+      "user_review_count": 6,
+      "user_photo_count": 0,
+      "user_thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocLmmQ7ro0iDeyd49RlKEtUiXBFKIFsfO2WPXXCunITp1xlDIw=s120-c-rp-mo-br100"
+     },
+     {
+      "rating": 5,
+      "description": "Went to see Santa today!\nThe experience was well organised,  the displays were beautiful and Santa was charming. Our granddaughters had a lovely time.\nIt was great to be able to take them to something which wasn't on a weekend and the whole experience offered great value for money. I would definitely recommend to those with little ones especially on a budget.",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xjdGVsbG9TV1JvV0VKS1lXNXJYMlZYTUVkVE1sRRAB!2m1!1s0x0:0x60523af65ce54729!3m1!1s2@1:CAIQACodChtycF9oOlctelloSWRoWEJKYW5rX2VXMEdTMlE%7C%7C?hl=en",
+      "date": "2 weeks ago",
+      "date_iso8601": "2026-12-03T18:46:17Z",
+      "username": "linda page",
+      "contributor_id": "100470968096566692224",
+      "user_review_count": 33,
+      "user_photo_count": 0,
+      "user_thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocLlaBCx3DqMRsRZdQ6G7jDHFlkL_VvZAYIg5XGE-DZihZsVGg=s120-c-rp-mo-ba12-br100"
+     }
+    ]
+   },
+   "type": [
+    "Garden centre",
+    "Cafe",
+    "Food court",
+    "Garden",
+    "Garden Furniture Shop",
+    "Gift shop",
+    "Playground",
+    "Restaurant"
+   ],
+   "type_ids": [
+    "garden_centre",
+    "cafe",
+    "food_court",
+    "garden",
+    "garden_furniture_shop",
+    "gift_shop",
+    "playground",
+    "restaurant"
+   ],
+   "address": "Tong Ln, Tong, Bradford, BD4 0RY",
+   "country": "United Kingdom",
+   "business_status": "OPERATIONAL",
+   "permanently_closed": false,
+   "temporarily_closed": false,
+   "open_state": "Closed · Opens 9 am Fri",
+   "hours_last_updated": "Confirmed by others 8 weeks ago",
+   "phone": "0113 285 3506",
+   "website": "https://yorkshiregardencentres.co.uk/",
+   "description": "Garden retail centre with comprehensive stock of plants, trees, compost and outside furniture.",
+   "plus_code": "Q88C+C6 Bradford",
+   "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wiz11ILjhiTkILg0KiAXW03v-ED4wo0VFalWIYGxY_QJQhyFLEQSovXTUjr-TUaND0hvdDfddy-DBYDm6YDaGl7SkcYSZG1CL8TTsBoJN4Ej7zy5_tZiK5gdLSBFO8U9uZ532dsEtsiKTW-=w114-h86-k-no",
+   "source_thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wiz11ILjhiTkILg0KiAXW03v-ED4wo0VFalWIYGxY_QJQhyFLEQSovXTUjr-TUaND0hvdDfddy-DBYDm6YDaGl7SkcYSZG1CL8TTsBoJN4Ej7zy5_tZiK5gdLSBFO8U9uZ532dsEtsiKTW-=w114-h86-k-no",
+   "images": [
+    {
+     "title": "All",
+     "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wiz11ILjhiTkILg0KiAXW03v-ED4wo0VFalWIYGxY_QJQhyFLEQSovXTUjr-TUaND0hvdDfddy-DBYDm6YDaGl7SkcYSZG1CL8TTsBoJN4Ej7zy5_tZiK5gdLSBFO8U9uZ532dsEtsiKTW-=w408-h306-k-no",
+     "source_thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wiz11ILjhiTkILg0KiAXW03v-ED4wo0VFalWIYGxY_QJQhyFLEQSovXTUjr-TUaND0hvdDfddy-DBYDm6YDaGl7SkcYSZG1CL8TTsBoJN4Ej7zy5_tZiK5gdLSBFO8U9uZ532dsEtsiKTW-=w408-h306-k-no"
+    }
+   ],
+   "extensions": [
+    {
+     "accessibility": [
+      "Wheelchair-accessible car park",
+      "Wheelchair-accessible entrance",
+      "Wheelchair-accessible seating",
+      "Wheelchair-accessible toilet"
+     ]
+    }
+   ],
+   "at_this_place": {
+    "type": [
+     {
+      "title": "Food & Drink",
+      "places": 11
+     },
+     {
+      "title": "Shopping",
+      "places": 28
+     },
+     {
+      "title": "Recreation",
+      "places": 23
+     }
+    ],
+    "places": [
+     {
+      "position": 1,
+      "title": "Grass Hoppers Indoor & Outdoor Play (Tong Garden Centre)",
+      "data_id": "0x487be12e2256e1bd:0xf4e0abaa5a915c9f",
+      "data_cid": "17645292088189869215",
+      "reviews_link": {
+       "endpoint": "/google/reviews",
+       "queryParams": {
+        "data_id": "0x487be12e2256e1bd:0xf4e0abaa5a915c9f",
+        "hl": "en"
+       }
+      },
+      "photos_link": "https://www.google.com/maps/place/@53.767024199999994,-1.6811346999999999,17z/data=!4m2!3m1!1s0x487be12e2256e1bd%3A0xf4e0abaa5a915c9f?entry=photos",
+      "gps_coordinates": {
+       "latitude": 53.767024199999994,
+       "longitude": -1.6811346999999999
+      },
+      "place_id_search": {
+       "endpoint": "/google/maps",
+       "queryParams": {
+        "data": "!4m5!3m4!1s0x487be12e2256e1bd:0xf4e0abaa5a915c9f!8m2!3d53.767024199999994!4d-1.6811346999999999",
+        "type": "place"
+       }
+      },
+      "provider_id": "/g/11hzn3s11z",
+      "rating": 4.4,
+      "reviews": 903,
+      "type": "Children's Amusement Centre",
+      "type_id": "children_amusement_center",
+      "address": "Tong Garden Centre, Tong Ln, Tong, Bradford BD4 0RY",
+      "location": "Floor G",
+      "open_state": "Closed · Opens 9:30 am Fri",
+      "hours": [
+       {
+        "thursday": "9:30 am–4:30 pm"
+       },
+       {
+        "friday": "9:30 am–4:30 pm"
+       },
+       {
+        "saturday": "9:30 am–4:30 pm"
+       },
+       {
+        "sunday": "9:30 am–3:30 pm"
+       },
+       {
+        "monday": "9:30 am–4:30 pm"
+       },
+       {
+        "tuesday": "9:30 am–4:30 pm"
+       },
+       {
+        "wednesday": "9:30 am–4:30 pm"
+       }
+      ],
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh3vGtfR6NEUlTEgp1DAYI9MFjIsXEhAT47AD-I8S3EB4EzQiw8O-FX4cg7B0ABo-ldz1WivbJapbkFMyG4wXaz8jLsHBp9z9y0OJIbjtGA-1nWUC_GePqTNTV5WHcN18LzKQs=w86-h86-n-k-no"
+     },
+     {
+      "position": 2,
+      "title": "Maidenhead Aquatics Tong",
+      "data_id": "0x487be1cd296f3f9b:0x77c89e46b398df2b",
+      "data_cid": "8631322712353595179",
+      "reviews_link": {
+       "endpoint": "/google/reviews",
+       "queryParams": {
+        "data_id": "0x487be1cd296f3f9b:0x77c89e46b398df2b",
+        "hl": "en"
+       }
+      },
+      "photos_link": "https://www.google.com/maps/place/@53.7667532,-1.6801317999999998,17z/data=!4m2!3m1!1s0x487be1cd296f3f9b%3A0x77c89e46b398df2b?entry=photos",
+      "gps_coordinates": {
+       "latitude": 53.7667532,
+       "longitude": -1.6801317999999998
+      },
+      "place_id_search": {
+       "endpoint": "/google/maps",
+       "queryParams": {
+        "data": "!4m5!3m4!1s0x487be1cd296f3f9b:0x77c89e46b398df2b!8m2!3d53.7667532!4d-1.6801317999999998",
+        "type": "place"
+       }
+      },
+      "provider_id": "/g/11bw1528r_",
+      "rating": 4.3,
+      "reviews": 156,
+      "type": "Aquarium shop",
+      "type_id": "aquarium_shop",
+      "address": "Tong Garden Centre, Tong Ln, Tong, Bradford BD4 0RY",
+      "location": "Floor G",
+      "open_state": "Closed · Opens 9 am Fri",
+      "hours": [
+       {
+        "thursday": "9 am–5 pm"
+       },
+       {
+        "friday": "9 am–5 pm"
+       },
+       {
+        "saturday": "9 am–5:30 pm"
+       },
+       {
+        "sunday": "9:30 am–4 pm"
+       },
+       {
+        "monday": "9 am–5 pm"
+       },
+       {
+        "tuesday": "9 am–5 pm"
+       },
+       {
+        "wednesday": "9 am–5 pm"
+       }
+      ],
+      "price": "££",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wiqj5emRoJqVD3MPaBMrYgJbDNfIgc3qnxyCLhcfwupJmJOhyO2oPtDQqQumHj5n97xwsCAozrMgA8NQSRqr2fUfZvV-YRvpBajLxnVaeObd1Ce4R19NYlov2P4B-EBcEot0DvLteri58pD=w86-h86-n-k-no"
+     },
+     {
+      "position": 3,
+      "title": "The Coffee Shop on the Mezzanine",
+      "data_id": "0x487be1fa4f1376eb:0xcda7190bb5a073c7",
+      "data_cid": "14818840636968432583",
+      "reviews_link": {
+       "endpoint": "/google/reviews",
+       "queryParams": {
+        "data_id": "0x487be1fa4f1376eb:0xcda7190bb5a073c7",
+        "hl": "en"
+       }
+      },
+      "photos_link": "https://www.google.com/maps/place/@53.7664389,-1.6805269999999999,17z/data=!4m2!3m1!1s0x487be1fa4f1376eb%3A0xcda7190bb5a073c7?entry=photos",
+      "gps_coordinates": {
+       "latitude": 53.7664389,
+       "longitude": -1.6805269999999999
+      },
+      "place_id_search": {
+       "endpoint": "/google/maps",
+       "queryParams": {
+        "data": "!4m5!3m4!1s0x487be1fa4f1376eb:0xcda7190bb5a073c7!8m2!3d53.7664389!4d-1.6805269999999999",
+        "type": "place"
+       }
+      },
+      "provider_id": "/g/11rycssfgk",
+      "rating": 3.4,
+      "reviews": 41,
+      "type": "English restaurant",
+      "type_id": "english_restaurant",
+      "address": "Tong Garden Centre, Tong Ln, Tong, Bradford BD4 0RY",
+      "location": "Floor G",
+      "open_state": "Closed · Opens 11 am Fri",
+      "hours": [
+       {
+        "thursday": "11 am–3 pm"
+       },
+       {
+        "friday": "11 am–3 pm"
+       },
+       {
+        "saturday": "11 am–3 pm"
+       },
+       {
+        "sunday": "11 am–2:30 pm"
+       },
+       {
+        "monday": "Closed"
+       },
+       {
+        "tuesday": "Closed"
+       },
+       {
+        "wednesday": "11 am–3 pm"
+       }
+      ],
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhdnbfLSsp37JBSay0iQjESZOl8yNoCVDoPFeCD9Th6Rsr3uMWqfJ2FfWlU8TpElJVMJIdf_6NYPfaMbt6WpKaRjx8Z6oIdLp_iS4bxecezwuYRTkJQ7QzS9C6af1Wncnn93z0OZw=w86-h86-n-k-no"
+     },
+     {
+      "position": 4,
+      "title": "Blooms Kitchen",
+      "data_id": "0x487be1ca64986543:0x805bc6f8d8fe7cec",
+      "data_cid": "9249205031830191340",
+      "reviews_link": {
+       "endpoint": "/google/reviews",
+       "queryParams": {
+        "data_id": "0x487be1ca64986543:0x805bc6f8d8fe7cec",
+        "hl": "en"
+       }
+      },
+      "photos_link": "https://www.google.com/maps/place/@53.7668417,-1.6808315999999999,17z/data=!4m2!3m1!1s0x487be1ca64986543%3A0x805bc6f8d8fe7cec?entry=photos",
+      "gps_coordinates": {
+       "latitude": 53.7668417,
+       "longitude": -1.6808315999999999
+      },
+      "place_id_search": {
+       "endpoint": "/google/maps",
+       "queryParams": {
+        "data": "!4m5!3m4!1s0x487be1ca64986543:0x805bc6f8d8fe7cec!8m2!3d53.7668417!4d-1.6808315999999999",
+        "type": "place"
+       }
+      },
+      "provider_id": "/g/11snys_vxp",
+      "rating": 3,
+      "reviews": 41,
+      "type": "English restaurant",
+      "type_id": "english_restaurant",
+      "address": "Tong Garden Centre, Tong Ln, Tong, Bradford BD4 0RY",
+      "location": "Floor 1",
+      "open_state": "Closed · Opens 9 am Fri",
+      "hours": [
+       {
+        "thursday": "9 am–3:30 pm"
+       },
+       {
+        "friday": "9 am–3:30 pm"
+       },
+       {
+        "saturday": "9 am–3:30 pm"
+       },
+       {
+        "sunday": "9 am–3:30 pm"
+       },
+       {
+        "monday": "9 am–3:30 pm"
+       },
+       {
+        "tuesday": "9 am–3:30 pm"
+       },
+       {
+        "wednesday": "9 am–3:30 pm"
+       }
+      ],
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiJJLWAaJ5TTb9GMlqRqwnjl4vXt4hFa2uhKwz6AWgZ3OoXs2u6c8t_cRra7aPRLDG_ooGSf7wFafviWxcGPuov2X9avpVFE7lOkT_Ilk1I7KvQ14TONMcoClL-kunbCzQvi6FhlQ=w86-h86-n-k-no"
+     },
+     {
+      "position": 5,
+      "title": "Pavers Shoes",
+      "data_id": "0x487be1d474ae5557:0xd62129a78db04e5d",
+      "data_cid": "15429659597961449053",
+      "reviews_link": {
+       "endpoint": "/google/reviews",
+       "queryParams": {
+        "data_id": "0x487be1d474ae5557:0xd62129a78db04e5d",
+        "hl": "en"
+       }
+      },
+      "photos_link": "https://www.google.com/maps/place/@53.7668949,-1.6799114,17z/data=!4m2!3m1!1s0x487be1d474ae5557%3A0xd62129a78db04e5d?entry=photos",
+      "gps_coordinates": {
+       "latitude": 53.7668949,
+       "longitude": -1.6799114
+      },
+      "place_id_search": {
+       "endpoint": "/google/maps",
+       "queryParams": {
+        "data": "!4m5!3m4!1s0x487be1d474ae5557:0xd62129a78db04e5d!8m2!3d53.7668949!4d-1.6799114",
+        "type": "place"
+       }
+      },
+      "provider_id": "/g/11cs5mh2w0",
+      "rating": 4.4,
+      "reviews": 37,
+      "type": "Shoe Shop",
+      "type_id": "shoe_store",
+      "address": "Tong Garden Centre, Tong Ln, Bradford BD4 0RY",
+      "location": "Floor G",
+      "open_state": "Closed · Opens 9 am Fri",
+      "hours": [
+       {
+        "thursday": "9 am–5 pm"
+       },
+       {
+        "friday": "9 am–5 pm"
+       },
+       {
+        "saturday": "9 am–5:30 pm"
+       },
+       {
+        "sunday": "9:30 am–4 pm"
+       },
+       {
+        "monday": "9 am–5 pm"
+       },
+       {
+        "tuesday": "9 am–5 pm"
+       },
+       {
+        "wednesday": "9 am–5 pm"
+       }
+      ],
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhBHKEio-xJ-LnmKzA_gFNisAxC9ifrxby5odVCRBqtsE0eAE3WMpov6v0QcW8r9lyGonRcpJQNcDvwbwRaNV9VSNmf5_P3ZethCvGIDKvwmMtDHrA-tCC7spoLwC28PzWPr5mw=w86-h86-n-k-no"
+     },
+     {
+      "position": 6,
+      "title": "Bonmarché",
+      "data_id": "0x487be034a91e73c5:0xe97f47b53cd42bd",
+      "data_cid": "1051577848538415805",
+      "reviews_link": {
+       "endpoint": "/google/reviews",
+       "queryParams": {
+        "data_id": "0x487be034a91e73c5:0xe97f47b53cd42bd",
+        "hl": "en"
+       }
+      },
+      "photos_link": "https://www.google.com/maps/place/@53.7667429,-1.6800381999999998,17z/data=!4m2!3m1!1s0x487be034a91e73c5%3A0xe97f47b53cd42bd?entry=photos",
+      "gps_coordinates": {
+       "latitude": 53.7667429,
+       "longitude": -1.6800381999999998
+      },
+      "place_id_search": {
+       "endpoint": "/google/maps",
+       "queryParams": {
+        "data": "!4m5!3m4!1s0x487be034a91e73c5:0xe97f47b53cd42bd!8m2!3d53.7667429!4d-1.6800381999999998",
+        "type": "place"
+       }
+      },
+      "provider_id": "/g/11cmcxb4gw",
+      "type": "Ladies' Clothes Shop",
+      "type_id": "womens_clothing_store"
+     },
+     {
+      "position": 7,
+      "title": "Hearty's Food Hall",
+      "data_id": "0x487be1c08cd01c71:0x99ed6f467ec2ca16",
+      "data_cid": "11091643805848488470",
+      "reviews_link": {
+       "endpoint": "/google/reviews",
+       "queryParams": {
+        "data_id": "0x487be1c08cd01c71:0x99ed6f467ec2ca16",
+        "hl": "en"
+       }
+      },
+      "photos_link": "https://www.google.com/maps/place/@53.766594399999995,-1.6793403,17z/data=!4m2!3m1!1s0x487be1c08cd01c71%3A0x99ed6f467ec2ca16?entry=photos",
+      "gps_coordinates": {
+       "latitude": 53.766594399999995,
+       "longitude": -1.6793403
+      },
+      "place_id_search": {
+       "endpoint": "/google/maps",
+       "queryParams": {
+        "data": "!4m5!3m4!1s0x487be1c08cd01c71:0x99ed6f467ec2ca16!8m2!3d53.766594399999995!4d-1.6793403",
+        "type": "place"
+       }
+      },
+      "provider_id": "/g/11sgrcdhh5",
+      "type": "Supermarket",
+      "type_id": "grocery_store"
+     },
+     {
+      "position": 8,
+      "title": "Yorkshire Wold",
+      "data_id": "0x487be11c06b731ed:0x4863e1430bd4120a",
+      "data_cid": "5216260471502672394",
+      "reviews_link": {
+       "endpoint": "/google/reviews",
+       "queryParams": {
+        "data_id": "0x487be11c06b731ed:0x4863e1430bd4120a",
+        "hl": "en"
+       }
+      },
+      "photos_link": "https://www.google.com/maps/place/@53.766236,-1.6803451999999999,17z/data=!4m2!3m1!1s0x487be11c06b731ed%3A0x4863e1430bd4120a?entry=photos",
+      "gps_coordinates": {
+       "latitude": 53.766236,
+       "longitude": -1.6803451999999999
+      },
+      "place_id_search": {
+       "endpoint": "/google/maps",
+       "queryParams": {
+        "data": "!4m5!3m4!1s0x487be11c06b731ed:0x4863e1430bd4120a!8m2!3d53.766236!4d-1.6803451999999999",
+        "type": "place"
+       }
+      },
+      "provider_id": "/g/11kb8tx5lv",
+      "type": "Butchers",
+      "type_id": "butcher_shop"
+     }
+    ]
+   },
+   "hours": [
+    {
+     "thursday": "9 am–5 pm"
+    },
+    {
+     "friday": "9 am–5 pm"
+    },
+    {
+     "saturday": "9 am–5:30 pm"
+    },
+    {
+     "sunday": "9:30 am–4 pm"
+    },
+    {
+     "monday": "9 am–5 pm"
+    },
+    {
+     "tuesday": "9 am–5 pm"
+    },
+    {
+     "wednesday": "9 am–5 pm"
+    }
+   ]
+  },
+  "billed": true
+ },
+ "measuredMs": 10934,
+ "http": 200
+}
