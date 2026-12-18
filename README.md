@@ -2,13 +2,13 @@
 
 Someone sent you a long voice note: Earful lifts out the few seconds that need something from you, in their own voice, and you answer each with a thumb.
 
-<p align="center"><img src="docs/earful.gif" width="360" alt="Mum's 4:00 voice note on a phone. One pull brings it down to the five seconds that ask something, and four answers become one reply."></p>
+<p align="center"><img src="docs/earful.gif" width="360" alt="Mum's 4:00 voice note on a phone. One pull brings it down to the four questions she asks, and four answers become one reply."></p>
 
 ## What it is
 
 You bring a voice note: hold the empty bubble and talk, pick or drop a file, or send it from WhatsApp through an iPhone Shortcut.
 Her voice lies on the page as one line; the bright stretches are the moments she is waiting for you. Under it the tear is already started, with her first question showing.
-One pull finishes it and 4:00 falls to the seconds that matter; each question plays in her voice with its answers ready under your thumb.
+One pull finishes it: her time falls away and the number counts her questions instead, 4 for Mum, one fewer with each answer. Each question plays in her voice with its answers ready under your thumb.
 Your answers build one reply in her order, and when everything is answered Send hands it to the share sheet (on a laptop, copies it); her laughs and what to remember stay on her line.
 
 ## How OpenUI does the work
@@ -54,7 +54,7 @@ $key_option = null
 - a question she answers herself, takes back ("forget that"), says to someone with her, or tells inside a story is dropped;
 - a sentence may only use names, places and numbers she said, a Slide's sentence must carry `@Say` and no time or day of its own, and a Fork's two ends must differ;
 - her limits are read into walls by code, a choice between three things is not a Fork, a Keep over twelve words is dropped, a Gold needs a laugh, and no two asks share a word;
-- the number on screen is added up by code from the cuts, never by the model.
+- the number on screen is counted by code, never by the model.
 
 The model gets two tries at most: a refused program goes back once with the reasons, or a second try starts beside the first after 8 s. If neither passes, the note stays a plain bubble that plays. On sixteen test notes, one call each, 14 screens passed on the first try, 20 of 23 asks were found and none of 26 decoys was lifted; the full results and the weak spots are in [docs/understanding.md](docs/understanding.md).
 
