@@ -528,7 +528,10 @@ export function check(program: string, words: Word[], { loud = null, duration = 
     }
     if (r.type === "Slide") {
       if (!p.says.includes(BLANK)) why.push(`${r.id}: says needs @Say(${r.var})`);
-      const limits = ((p.limits ?? []) as unknown[]).map((l) => { const s = span(l, r.id, true); return s && { s, phrase: textOf(words, s) }; }).filter((l) => !!l);
+      const limits = ((p.limits ?? []) as unknown[]).map((l) => { let s = span(l, r.id, true); if (!s) return s;
+        // fix: "but not before Wednesday" pointed at [before, Wednesday]: a negation said just before the span belongs to the limit
+        for (let k = 0; k < 2 && s[0] > 0 && /^(not|never|no)$/.test(bare(words[s[0] - 1].t)); k++) s = [s[0] - 1, s[1]] as typeof s;
+        return { s, phrase: textOf(words, s) }; }).filter((l) => !!l);
       // fix: when the model points at no limit, code reads the clause right after her question ("Not before three, mind")
       if (!limits.length) { const l = limitAfter(words, [out.from, out.to]); if (l) limits.push(l); }
       out.unit = unitOf(textOf(words, words0), limits.map((l) => l.phrase), p.unit); out.says = sentence(p.says, "says");
