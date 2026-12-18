@@ -55,12 +55,13 @@ engine.restore(where);     // once: where the visitor was
 - A touch on the dot that rides her line stops her, and starts her again: a ring while she talks, a full dot while she waits.
 - A tap pulls only on the washer (its radius and 27 px: 88 px across). A drag may start anywhere under it, and a low start is geared so the whole pull stays in reach.
 - Untouched, the loose end tries the pull itself once it has dropped, and once more after 6 s (`Nudge`): the pull's own value goes to 0.085 and back, twice. A touch takes over at any frame.
+- Her first question opens 0.6 s after the tear lands, as the rows come to rest.
 - Once the tear has landed it stays landed. The seated washer gives up to 18 px under a thumb and stops dead; nothing pushes her line back over the reply. A note with an answer on it wakes landed.
 - A note that asked nothing has no loose end, and nothing in it answers a pull. Its laughs turn to foil where they lie, and a Keep in it is kept as she finishes saying it.
 - Her name and the turned corner of the sheet go back to the shelf. A touch on one of the others' sheets above goes to that person: this sheet folds to its band and theirs opens.
 - A phone on its side (coarse pointer, landscape, under 520 px tall): the stage keeps its upright layout and is turned with the phone; touches and the flying letters are mapped back (`attach`, `letters.read`).
 - A piece takes no touch for its first 500 ms, nor before she has begun to ask it. She asks once the band has stopped.
-- A Slide's tag answers on the lift, a slide across moves the choice, a slide off cancels. A touch on the words under the strip is that end: she says it, and no tag is chosen.
+- A Slide's tag answers on the lift, a slide across moves the choice (the tag left behind drains towards the thumb), a slide off cancels. A touch on the words under the strip is that end: she says it, and no tag is chosen.
 - A ticket tapped tears off (coming) and stands above its own place, where a tap puts it back. Under the strip, on its thread, hangs a tag with the sentence that would be sent now, the washer its eyelet: a tap on the tag, or the washer pulled one ticket's height, drops what is left (not coming). Untouched, the sentence is a draft in half ink. The tag tries the pull itself once she has asked, and once more after 6 s. When the last ticket is torn off there is 0.7 s to take one back. While the strip is open the page's own washer is out of sight.
 - What is written on a control (a slip's sentence, a tag's hour, a name) is read only once her own words have landed. An answer that already stands leaves the other choices at full strength.
 - A Slide's last tag is the one before the place shuts.
