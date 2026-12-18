@@ -94,6 +94,7 @@ export function Earful() {
         <canvas id="under" />
         <div id="low" className="type" />
         <canvas id="over" />
+        <div id="page" className="type" />
         <div id="high" className="type" />
         <div id="top" className="type" />
       </div>

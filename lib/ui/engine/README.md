@@ -5,7 +5,7 @@ Plain ES modules, loaded by the page only in the browser (`app/earful.tsx` impor
 | File | Gives |
 |---|---|
 | `engine.js` | `createEngine()`: notes, both state machines (CONTRACT 5), the pull, every touch and key, `sync`, `restore`, `bridge` |
-| `line.js` | `layout()`, `controls()`, `shelfLayout()`: all geometry. Per note `line.frame(pose)`: her line as typed arrays; `trace()` to outline a run |
+| `line.js` | `layout()`, `controls()`, `shelfLayout()`: all geometry. Per note `line.frame(pose)`: her line as typed arrays (a pose may add `squash`, a rect the whole frame is folded into at `thin` times its weight, and `shown`, the second from which a line never pulled is laid along its band); `trace()` to outline a run |
 | `gestures.js` | `Hand` (slop, `lead`, `tapped`), `Fork`, `Slide`, `Beads`, `Carry` (her words, a Keep), `Toss` (throw away), `Hold`, `Press` |
 | `voice.js` | Her voice, her room, tick, thud, pluck. `../draw/sounds.js` replaces the three made sounds |
 | `letters.js` | `read`, `pair`, `fly`: the same letters from the end you chose to the page, as one body |
@@ -33,7 +33,7 @@ engine.restore(where);     // once: where the visitor was
 
 **The line.** `f.runs[i]` has `from`, `to`, `kind` (`PALE`, `BRIGHT`, `GOLD`, `KEEP`), `part` (`page`, `cord`, `kept`, `ask`), `piece`, `lit`. An `ask` run is a stretch that needs something, wherever it is now: on the page, left behind by the tear, or in its row of the queue.
 
-**The pose** (`engine.pose`): `pour`, `bubble`, `bubbleRect`, `field`, `lights`, `cord`, `sway`, `t` (the pull), `bead`, `hold`, `ring`, `wave`, `seconds`, `clock`, `second`, `talking`, `asks` (each `grow`, `open`, `home`, `y` its row, `x`, `fall` 0 on the page to 1 in its row, `tuck` 1 when it waits as its mark on the kept line because the band has no room, `left` the tear has passed), `queue` (rects of what waits and is not open), `gold` and `glow` per laugh, `send { show, clear }`, `after` (sent, her laugh playing), `row`, `fold01`, `toss`, `name`, `empty` (the hole on the shelf: `press`, `held`, and while it listens `level`, `time`, `trace` [t, level, ...]), `ghost` (a note just thrown).
+**The pose** (`engine.pose`): `pour`, `bubble`, `field` (the open note's sheet on its way to its band and back), `kind` (what that band shows: `"slip"` unheard, `"line"` heard), `slot` (its band on the shelf), `lights`, `cord`, `sway`, `t` (the pull), `bead`, `hold`, `ring`, `wave`, `seconds`, `clock`, `second`, `talking`, `asks` (each `grow`, `open`, `home`, `y` its row, `x`, `fall` 0 on the page to 1 in its row, `tuck` 1 when it waits as its mark on the kept line because the band has no room, `left` the tear has passed), `queue` (rects of what waits and is not open), `gold` and `glow` per laugh, `send { show, clear }`, `after` (sent, her laugh playing), `row`, `fold01`, `toss`, `name`, `empty` (the hole on the shelf: `press`, `held`, and while it listens `level`, `time`, `trace` [t, level, ...]), `ghost` (a note just thrown).
 
 **An open piece** (`engine.panels`): `q.piece`, `q.k` (0..1 in), `q.open { top, bottom, words, control }`, `q.controls`, `q.word` (the last of her words said), `q.last` (the last she will say: the question's, or her limit's when she says it in the same breath), `q.hand.v`, `q.carry.v`, `q.out`.
 
