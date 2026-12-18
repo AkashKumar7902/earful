@@ -45,7 +45,7 @@ engine.restore(where);     // once: where the visitor was
 | Slide | `tags[]` with `value`, `says`, `x`, `y`, `w`, `h`, `first`, `last`, `flood`, `fx`, `fy`; `pick`, `thin`, `show`, `held`, `value`; `caps[]` (the strip's ends, as her words or a place's hour) with `side`, `by`, `text`, `at`, `n`, `rect`, `hit` |
 | Beads | `tickets[]` with `name`, `x`, `y`, `w`, `h`, `up`, `lift`, `turn`, `press`, `left`, `right`; `pull`, `tag { x, y, w, h }` (the sentence's tag), `washer { x, y, press, r, thread { x, y, on } }` (its eyelet), `ink` (0 a draft, 1 said), `flood`, `fx`, `fy`, `across[]`, `done` |
 
-**Events** (`engine.on(type, fn)`): `open`, `lit`, `land`, `pluck`, `show`, `shows`, `tick`, `thud`, `wall`, `answer` (with `sentence`, `before`, `panel`), `grow`, `keep`, `unkeep`, `aside`, `back`, `laugh`, `sent`, `shelf`, `note`, `thrown`, `untoss`, `arrive`, `stage`, `unback`, `named`, `gone`, `change`.
+**Events** (`engine.on(type, fn)`): `open`, `lit`, `land`, `pluck`, `show`, `shows`, `tick`, `thud`, `wall`, `answer` (with `sentence`, `before`, `panel`), `grow`, `keep`, `unkeep`, `aside`, `back`, `bare`, `laugh`, `sent`, `shelf`, `note`, `thrown`, `untoss`, `arrive`, `stage`, `unback`, `named`, `gone`, `change`.
 
 ## Rules of the hand
 
@@ -65,6 +65,7 @@ engine.restore(where);     // once: where the visitor was
 - What is written on a control (a slip's sentence, a tag's hour, a name) is read only once her own words have landed. An answer that already stands leaves the other choices at full strength.
 - A Slide's last tag is the one before the place shuts.
 - A Keep is kept by itself 0.9 s after she has said it. A tap keeps it at once; let go 90 px away, or flicked, it is thrown and not kept. A kept slip pulled 56 px off her line is thrown too, and its stub on her line brings it back.
+- The reply is written on the sheet, so a sentence is drawn only where the sheet is. On a screen too low for an open question and the whole reply, the sentences the band of colour would cover wait, and are back as the sheet's edge comes down past them. Where the next question would cover the sentence just given, the sheet comes down first (`bare`), the sentence lands and can be read, and she asks 1.3 s after the answer and not 0.44. At 0:00 the whole reply stands between her name and Send: where it would not at full size it is set smaller (`draw.js`, `replyFit`), and a sentence a word too long for one line sets it up to a seventh smaller, never in two halves.
 - Send stands only when everything is answered and nothing is open, and takes no touch for its first 500 ms. It is ink from the thumb until the share or the copy is known, and then says Sent or Copied for at least 2.4 s. A share sheet that never answers leaves it ink for two seconds, or until the next touch; then it is paper again and nothing was sent.
 - On the shelf a tag under the name says what became of the reply: Sent or Copied in ink, or Send in white when it is whole and has not gone (`engine.replyOf`).
 - A throw needs 200 px or a flick over 1400 px/s. Its place stays open 6 s and a touch there brings it back. Cmd-Z does the same.
