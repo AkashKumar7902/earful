@@ -14,22 +14,23 @@ type Engine = {
   restore(w: Where): void;
   openNote(id: string, start?: boolean): void;
   on(type: string, fn: (...a: any[]) => void): () => void;
-  notes: { note: Note; started: boolean; landed: boolean }[];
+  notes: { note: Note; started: boolean; landed: boolean; gold: Record<string, unknown> }[];
   view: "note" | "shelf";
   note: Note | null;
   open: { id: string } | null;
   voice: { at: number };
 };
-type Where = { view?: "note" | "shelf"; id?: string; open?: string | null; second?: number; started?: string[]; landed?: string[] };
+type Where = { view?: "note" | "shelf"; id?: string; open?: string | null; second?: number; started?: string[]; landed?: string[]; foil?: string[] };
 
-// ---- where you were: the view, the note, the open piece, and which notes were heard and pulled. Answers are the notebook's.
+// ---- where you were: the view, the note, the open piece, which notes were heard and pulled, and whose laughs have turned
+// to foil. Answers are the notebook's.
 const WHERE = "earful.where";
 const readWhere = (): Where => { try { return JSON.parse(localStorage.getItem(WHERE) ?? "{}"); } catch { return {}; } };
 function keepWhere(e: Engine) {
   let due = false;
   const write = () => {
     due = false;
-    const w: Where = { view: e.view, id: e.note?.id, open: e.open?.id ?? null, second: e.voice.at, started: e.notes.filter((l) => l.started).map((l) => l.note.id), landed: e.notes.filter((l) => l.landed).map((l) => l.note.id) };
+    const w: Where = { view: e.view, id: e.note?.id, open: e.open?.id ?? null, second: e.voice.at, started: e.notes.filter((l) => l.started).map((l) => l.note.id), landed: e.notes.filter((l) => l.landed).map((l) => l.note.id), foil: e.notes.filter((l) => Object.keys(l.gold).length).map((l) => l.note.id) };
     localStorage.setItem(WHERE, JSON.stringify(w));
   };
   e.on("*", (type: string) => { if (type !== "tick" && type !== "shows" && type !== "thud" && !due) { due = true; queueMicrotask(write); } });
