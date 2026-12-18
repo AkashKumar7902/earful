@@ -20,7 +20,7 @@ npm run dev                                      # then open /
 - `lib/client/notebook.ts` keeps every note in IndexedDB and runs a brought note's stream from `/api/note`; the engine is told of each change at once (`engine.sync`).
 - `lib/client/screen.tsx` gives each ready note's program to OpenUI's `Renderer` with Earful's library. The library's components draw nothing; each puts its piece in the engine's bridge. A piece stands only while OpenUI renders it (the landlord's second question is `$home == "b" ? Fork(...) : null`), answers are OpenUI's `$variables`, the engine answers through them, and the sentences are worded by `@Say` and `@Names`. See `lib/ui/engine/README.md`.
 
-Where the visitor was (the open note, pulled or not, the open piece) is kept in `localStorage`, so a reload lands there.
+Where the visitor was (the open note, pulled or not, the open piece) is kept in `localStorage`, so a reload lands there. The look, piece by piece, is written down in burn-the-chat `v2/ui/DESIGN.md`.
 
 ## Samples
 

@@ -383,6 +383,15 @@ export function isAnswered(p: Piece, answers: Answers) {
 }
 // fix: the names pushed away are said too, so "Sam's coming." never leaves Nell hanging
 const withOthers = (s: string, others: string[]) => !others.length ? s : `${/[.!?]$/.test(s) ? s : s + "."} Not ${others.join(" or ")}.`;
+// Under Beads while only some names have moved: what was chosen so far, and nothing about a name not yet touched.
+export function soFar(p: Extract<Ask, { type: "Beads" }>, placed: Record<string, boolean | undefined>): string {
+  const all = p.names.map((n) => n.text), yes = all.filter((n) => placed[n] === true), no = all.filter((n) => placed[n] === false);
+  const full = p.sentences?.[yes.join(",")] ?? "";
+  if (yes.length + no.length === all.length) return full;
+  if (!yes.length) return no.length ? `Not ${no.join(" or ")}.` : "";
+  const tail = ` Not ${all.filter((n) => !yes.includes(n)).join(" or ")}.`;
+  return withOthers(full.endsWith(tail) ? full.slice(0, -tail.length) : full, no);
+}
 // The sentence a piece sends for one answer, from its props as OpenUI evaluated them with that answer in its state: a Slide's
 // `says` is worded by @Say($var), Beads' by @Names($var). A Fork's ends are plain strings, checked once (ends.says). The page
 // calls this with the Renderer's props; sentencesOf below with the evaluator's, so the two can never word it differently.

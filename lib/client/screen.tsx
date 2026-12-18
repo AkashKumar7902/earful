@@ -8,6 +8,7 @@
 //     through holder.set, which sets that field and lets the Renderer evaluate again before it returns;
 //   - the sentence for an answer comes from the props the Renderer evaluated with it: @Say($bench), @Names($who);
 //   - onStateUpdate keeps the answers in the notebook (IndexedDB), and they come back as initialState after a reload.
+import "./quiet.ts";
 import { createContext, useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { flushSync } from "react-dom";
 import { Renderer, useRenderNode, useStateField } from "@openuidev/react-lang";

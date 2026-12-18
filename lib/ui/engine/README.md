@@ -25,15 +25,17 @@ engine.restore(where);     // once: where the visitor was
 
 - `safe()` gives `{ safeTop, safeBottom }`.
 - `measure(piece, width, wide, note)` gives the height her words need, so the band of colour is exactly as tall as what stands in it.
-- `where()` gives `{ send, rows }`: the rects of Send and of the reply's rows as last drawn. The engine sends touches to them.
+- `where()` gives `{ send, rows, name, reply }`: the rects of Send, of the reply's rows and of her name as last drawn (the engine sends touches to them), and `reply { bottom, edge, send }`: where the reply ends, how far the band's torn edge stands above its own line, and the room Send takes. The band is kept clear of it (`retuck`).
 - `bring(blob, source)`: a held, picked or dropped sound goes to the notebook, which resolves to the new note's id.
 - `reduced`: no motion of its own. The pour, sway, ring, wave and flight are skipped, every spring is 150 ms with no bounce, a throw and the fold are cuts. The thumb still moves what it holds.
 
+**The layout** (`layout(w, h)`). Beside the rects: `wide` (760 px or more), `Z` (the one scale of a wide window, 1 on a phone), `second` (px of line for a second of her: 18 Z, less only in a window too low to hold her), `num` (the number's size), `roomy` (wide and at least 760 px tall: the band's own rows and heights; otherwise the phone's). Nothing reads a length of her line from anywhere else.
+
 **The line.** `f.runs[i]` has `from`, `to`, `kind` (`PALE`, `BRIGHT`, `GOLD`, `KEEP`), `part` (`page`, `cord`, `kept`, `ask`), `piece`, `lit`. An `ask` run is a stretch that needs something, wherever it is now: on the page, left behind by the tear, or in its row of the queue.
 
-**The pose** (`engine.pose`): `pour`, `bubble`, `bubbleRect`, `field`, `lights`, `cord`, `sway`, `t` (the pull), `bead`, `hold`, `ring`, `wave`, `seconds`, `clock`, `second`, `talking`, `asks` (each `grow`, `open`, `home`, `y` its row, `x`, `fall` 0 on the page to 1 in its row, `left` the tear has passed), `queue` (rects of what waits and is not open), `gold` and `glow` per laugh, `send { show, clear }`, `after` (sent, her laugh playing), `row`, `fold01`, `toss`, `name`, `empty`, `ghost` (a note just thrown).
+**The pose** (`engine.pose`): `pour`, `bubble`, `bubbleRect`, `field`, `lights`, `cord`, `sway`, `t` (the pull), `bead`, `hold`, `ring`, `wave`, `seconds`, `clock`, `second`, `talking`, `asks` (each `grow`, `open`, `home`, `y` its row, `x`, `fall` 0 on the page to 1 in its row, `tuck` 1 when it waits as its mark on the kept line because the band has no room, `left` the tear has passed), `queue` (rects of what waits and is not open), `gold` and `glow` per laugh, `send { show, clear }`, `after` (sent, her laugh playing), `row`, `fold01`, `toss`, `name`, `empty` (the hole on the shelf: `press`, `held`, and while it listens `level`, `time`, `trace` [t, level, ...]), `ghost` (a note just thrown).
 
-**An open piece** (`engine.panels`): `q.piece`, `q.k` (0..1 in), `q.open { top, bottom, words, control }`, `q.controls`, `q.word` (the last of her words said), `q.hand.v`, `q.carry.v`, `q.out`.
+**An open piece** (`engine.panels`): `q.piece`, `q.k` (0..1 in), `q.open { top, bottom, words, control }`, `q.controls`, `q.word` (the last of her words said), `q.last` (the last she will say: the question's, or her limit's when she says it in the same breath), `q.hand.v`, `q.carry.v`, `q.out`.
 
 | Piece | `q.hand.v` |
 |---|---|
@@ -46,7 +48,10 @@ engine.restore(where);     // once: where the visitor was
 ## Rules of the hand
 
 - A press becomes a slide past 12 px, or past 6 px at 300 px/s. A press that rolled under 12 px and lifted within 350 ms is a tap.
-- A tap pulls only on the washer (44 px). A drag may start anywhere under it, and a low start is geared so the whole pull stays in reach.
+- A tap pulls only on the washer (its radius and 27 px). A drag may start anywhere under it, and a low start is geared so the whole pull stays in reach.
+- Untouched, the loose end tries the pull itself once it has dropped, and once more after 6 s (`Nudge`): the pull's own value goes to 0.085 and back, twice. A touch takes over at any frame.
+- Her name and the turned corner of the sheet (48 px) go back to the shelf.
+- A phone on its side (coarse pointer, landscape, under 520 px tall): the stage keeps its upright layout and is turned with the phone; touches and the flying letters are mapped back (`attach`, `letters.read`).
 - A piece takes no touch for its first 500 ms, nor before she has begun to ask it. A tap commits the Slide only within 28 px of its rail.
 - A throw needs 200 px or a flick over 1400 px/s. Its place stays open 6 s and a touch there brings it back. Cmd-Z does the same.
 - On a phone a touch that starts in the outer 24 px is read as starting just inside.

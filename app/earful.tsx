@@ -1,6 +1,7 @@
 "use client";
 // The page. The stage is drawn by lib/ui (canvases and her words, every frame); the notes live in the notebook; each ready
 // note's screen is OpenUI's (lib/client/screen.tsx). This file only connects the three.
+import "@/lib/client/quiet.ts";
 import { useEffect, useRef, useState } from "react";
 import * as book from "@/lib/client/notebook.ts";
 import { useNotebook } from "@/lib/client/react.tsx";
@@ -63,6 +64,12 @@ function begin(stage: HTMLElement) {
       void book.nameSomeone(person).then(() => book.moveTo(id, person));
     });
     keepWhere(engine);
+    // for a screen reader: her question when it opens, your sentence when it is chosen, the word Send becomes. Only words
+    // that are on the screen
+    const said = document.getElementById("said"), say = (t?: string | null) => { if (said && t) said.textContent = t; };
+    engine.on("show", ({ piece }) => say(piece.text));
+    engine.on("answer", ({ sentence }) => say(sentence));
+    engine.on("sent", ({ how }) => say(how === "copied" ? "Copied" : null));
     // a note shared from the phone (the iPhone Shortcut opens /?shared=<id>)
     const shared = new URLSearchParams(location.search).get("shared");
     if (shared) {
@@ -83,13 +90,14 @@ export function Earful() {
   }, []);
   return (
     <>
-      <div id="stage" ref={stage} tabIndex={0}>
+      <div id="stage" ref={stage} tabIndex={0} role="application" aria-label="Earful">
         <canvas id="under" />
         <div id="low" className="type" />
         <canvas id="over" />
         <div id="high" className="type" />
         <div id="top" className="type" />
       </div>
+      <div id="said" aria-live="polite" />
       {engine ? <div hidden>{notes.filter((n) => n.stage === "ready").map((n) => <Screen key={n.id} note={n} bridge={engine.bridge} />)}</div> : null}
     </>
   );

@@ -10,6 +10,7 @@
 //     if (!piece) return null;                       // the check dropped it, or you put it back
 //   }
 //   const { reply, seconds, number } = useReply();   // anywhere inside OpenNote
+import "./quiet.ts";
 import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Renderer, useStateField } from "@openuidev/react-lang";
 import type { makeLibrary } from "../contract/library.ts";
