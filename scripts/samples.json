@@ -7,8 +7,7 @@
  {
   "id": "landlord",
   "name": "Keith",
-  "from": "../burn-the-chat-2026-12-17/v2/notes/landlord",
-  "program": "scripts/programs/landlord.openui"
+  "from": "../burn-the-chat-2026-12-17/v2/notes/landlord"
  },
  {
   "id": "grandad",

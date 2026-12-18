@@ -47,10 +47,10 @@ The remaining wrong stop is "the green or the blue one" placed with no end words
 |---|---|
 | Cushions lifted at their first mention | The fresh Mum run took "green or blue?". When a Fork points at a mention with no question in it, code moves it to the short question that names both ends (2 of 2 old runs replayed) |
 | A long story kept as a Keep | Code drops any Keep over 12 words (caught once in the unseen notes) |
-| "Not before three, mind" inside the Slide's words | Code stops the print at the question and reads the limit itself when the model gives none |
-| "the orange one" added to the pot | Code takes a trailing "the orange one" out of the print, and takes a colour she named only outside the question out of the sentence: "I'll bring the big pot." |
+| "Not before three, mind" inside the Slide's words | Code stops the print at the question and reads the limit itself when the model gives none. The page still lets her say it with the question: the wall's own clip plays straight after, and its words light on the wall |
+| "the orange one" added to the pot | Code takes a trailing "the orange one" out of the print, and takes a colour she named only outside the question out of the sentence: "I'll bring the big pot." The page prints the stopped question with its own mark, "Can you bring the big pot?", never ending on the comma |
 | Only 4 of Mum's 13 decoys stopped by code | 13/13: questions she answers herself in a word ("Jean's."), "You did, yeah", tags, "excuse me", a name she calls twice, quotes, a list of phrases that are never asks |
-| "Sam's coming." says nothing of Nell | "Sam's coming. Not Nell." (n05, n14, Mum) |
+| "Sam's coming." says nothing of Nell | "Sam's coming. Not Nell." (n05, n14, Mum), once Nell has been pushed away. While a name is still untouched the page says nothing of it (`soFar`) |
 | "No, don't. Forget that." | Taken back (n05) |
 | The landlord's day sentence | "Friday suits me best for the boiler service." Code refuses a day Slide whose sentence names another day |
 
@@ -60,5 +60,5 @@ The remaining wrong stop is "the green or the blue one" placed with no end words
 - A choice of three has no piece. The model left it out (n07), and code drops a two-ended Fork over three options. "The red, the blue or the green" is still counted as two. A third end needs the owner's decision.
 - Details in sentences other than colours stay: "the photo from Saturday by the lake" (n13).
 - Small wording: "Just me coming." (n14).
-- The old landlord screen now fails the check, so the sample uses the new run (`scripts/programs/landlord.openui`). That run has no Keeps, so the £45 Keep is gone from the sample.
+- The landlord sample is built from the first screen again (the one the look was judged with: short sentences, two Keeps). Today's check passes it; the later run and its file are gone.
 - One run per note. The second attempt was never needed in a test, and never run.

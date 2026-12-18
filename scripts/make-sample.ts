@@ -20,7 +20,7 @@ import { link, remove, slot, upload } from "../lib/server/monid.ts";
 import { stamp } from "../lib/server/note.ts";
 import { write } from "../lib/server/write.ts";
 
-// program: a screen written later than the folder's own, used instead of it (the landlord's first failed a newer check)
+// program: a screen written later than the folder's own, used instead of it
 type Entry = { id: string; name: string; from: string; hours?: string; program?: string };
 const ROOT = path.resolve(import.meta.dirname, ".."), LIST = path.join(ROOT, "scripts/samples.json"), OUT = path.join(ROOT, "public/samples");
 const list: Entry[] = fs.existsSync(LIST) ? JSON.parse(fs.readFileSync(LIST, "utf8")) : [];
