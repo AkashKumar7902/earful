@@ -119,7 +119,7 @@ The three voices on the page, Mum, Keith and Grandad, are invented scripts read 
 ## What is not finished
 
 - Every test note so far is written text or a synthetic voice. No real person's voice note has been through it yet.
-- The iPhone route (the Shortcut, the share sheet, her voice with the silent switch on) has not been checked on a real iPhone. On Android there is no share target yet: pick or drop the file.
+- On a real iPhone, Safari plays her voice, and Send opens the share sheet with the reply. The Shortcut that brings a WhatsApp note in, and her voice with the silent switch on, have not been checked yet. On Android there is no share target yet: pick or drop the file.
 - A place's hours need to know roughly where the visitor is, which comes from Vercel's location headers. Run locally there is no lookup. Mum's sample carries one saved answer for Tong Garden Centre, so her strip of times stops where the place shuts.
 - A choice between three things has no piece, so it is left out. A second note from the same person does not yet change the first one's screen.
 - Ten heard notes a day per visitor (and thirty sent) are counted in memory, so on Vercel each running instance counts on its own. The day as a whole is held by the Monid budget.
