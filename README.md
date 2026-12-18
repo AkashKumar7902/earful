@@ -7,8 +7,8 @@ Someone sent you a long voice note: Earful lifts out the few seconds that need s
 ## What it is
 
 You bring a voice note: hold the empty bubble and talk, pick or drop a file, or send it from WhatsApp through an iPhone Shortcut.
-Her voice lies on the page as one line; the bright stretches are the moments she is waiting for you.
-One pull and 4:00 falls to the seconds that matter; each question plays in her voice with its answers ready under your thumb.
+Her voice lies on the page as one line; the bright stretches are the moments she is waiting for you. Under it the tear is already started, with her first question showing.
+One pull finishes it and 4:00 falls to the seconds that matter; each question plays in her voice with its answers ready under your thumb.
 Your answers build one reply in her order, and when everything is answered Send hands it to the share sheet (on a laptop, copies it); her laughs and what to remember stay on her line.
 
 ## How OpenUI does the work
@@ -19,10 +19,10 @@ Earful's screen is an OpenUI Lang program. The model writes one program per note
 
 | Piece | For |
 |---|---|
-| `Fork` | an ask with two answers: yes or no, this or that |
+| `Fork` | an ask with two answers: yes or no, this or that, as two slips one above the other |
 | `Slide` | an ask for a time or a day: a strip of tags, with her limits (and a place's hours) as its ends |
-| `Beads` | an ask about which people are coming: a ticket to tear off for each name |
-| `Keep` | something to remember, nothing to answer |
+| `Beads` | an ask about which people are coming: a ticket to tear off for each name, and one pull for the rest not coming |
+| `Keep` | something to remember, nothing to answer: it drops onto her line by itself |
 | `Gold` | a moment she laughs |
 
 Her words are never text in the program. They are spans of word ids (`[36, 39]`) into what was heard, so what you see and hear of her is exactly what she said. The library also has two functions, `@Say` and `@Names`, and they are the only way a time, a day or a name gets into one of your sentences. OpenUI's `generateSystemPrompt` turns the library into the model's instructions, with Earful's rules and a made-up example added (`lib/contract/prompt.ts`). The prompt stays on the server.
