@@ -55,6 +55,7 @@ function begin(stage: HTMLElement) {
     engine.on("back", ({ id, piece }) => void book.putBack(id, piece.id));
     engine.on("unback", ({ id, piece }) => void book.putBack(id, piece.id, false));
     engine.on("keep", ({ note, id }) => void book.keep(note, id));
+    engine.on("unkeep", ({ note, id }) => void book.keep(note, id, false));
     engine.on("sent", ({ id }) => void book.sent(id));
     engine.on("gone", ({ id }) => void book.forget(id));
     engine.on("named", ({ id, name }) => {
