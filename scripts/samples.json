@@ -2,16 +2,16 @@
  {
   "id": "mum",
   "name": "Mum",
-  "from": "../burn-the-chat-2026-12-17/v2/notes/mum"
+  "from": "sources/mum"
  },
  {
   "id": "landlord",
   "name": "Keith",
-  "from": "../burn-the-chat-2026-12-17/v2/notes/landlord"
+  "from": "sources/landlord"
  },
  {
   "id": "grandad",
   "name": "Grandad",
-  "from": "../burn-the-chat-2026-12-17/v2/notes/grandad"
+  "from": "sources/grandad"
  }
 ]

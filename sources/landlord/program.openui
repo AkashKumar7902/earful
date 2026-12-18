@@ -1,0 +1,9 @@
+root = Note([day, home, key_option, boiler_info, cost_info])
+day = Slide([36, 39], $day, "day", @Say($day) + " suits me.", [[32, 34]])
+home = Fork([41, 44], $home, "I'll be in.", "I'll be out.")
+key_option = $home == "b" ? Fork([48, 66], $key_option, "Please let him in yourself.", "I'll leave my key next door with Brenda.") : null
+boiler_info = Keep([10, 13])
+cost_info = Keep([68, 72])
+$day = null
+$home = null
+$key_option = null

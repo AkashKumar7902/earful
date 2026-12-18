@@ -28,7 +28,7 @@ Model time: 1.7 to 3.0 s on 15 of 16 notes; 4.4 s on Mum's 4:03 note, over the 4
 |---|---|---|---|
 | Our seen notes, heard Mum and landlord | 5/21 | 21/21 | 21/21 |
 | Our unseen notes | 0/5 | 3/5 | 3/5 |
-| Notes written by others before today (`eval/earlier.ts`) | 10/40 | 36/40 | 36/40 |
+| Notes written by others before today | 10/40 | 36/40 | 36/40 |
 | Mum's 13 | 4/13 | 13/13 | 13/13 |
 | Real asks wrongly stopped, ours | 0/23 | 1/23 | 0/23 |
 | Real asks wrongly stopped, others' | 0/21 | 1/21 | 1/21 |

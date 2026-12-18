@@ -5,7 +5,7 @@
 //                                               add or replace one, and list it
 //
 // A folder holds note.m4a, and may hold stt.json (the hearing) and program.openui (the screen), as in
-// burn-the-chat v2/notes/<id>. A sound file is a real recording: it is converted, heard through Monid (paid, about
+// sources/<id>. A sound file is a real recording: it is converted, heard through Monid (paid, about
 // 1.7 cents for 4:37) and written by the free model (one or two calls), and what came back is kept in
 // recordings/<id>/ so a rebuild never pays twice. --hours takes a saved Google Maps answer for the Slide's place.
 import fs from "node:fs";
@@ -62,7 +62,7 @@ async function build(e: Entry) {
     } finally { await remove(file); }
   }
   const stt = JSON.parse(fs.readFileSync(sttFile, "utf8"));
-  // burn-the-chat's stt.json is Monid's raw answer; ours is already words
+  // sources/<id>/stt.json keeps Monid's raw shape; recordings/<id>/stt.json is already words
   const words: Word[] = stt.words ?? stt.output.words.filter((w: { type: string }) => w.type !== "spacing")
     .map((w: { text: string; start: number; end: number; type: string }) => ({ t: w.text, a: w.start, b: w.end, kind: w.type === "audio_event" ? "sound" : "word" }));
   const hearing = stt.cost ?? (stt.billing?.reportedCost?.value ?? 0) / 1e6;

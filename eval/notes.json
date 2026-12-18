@@ -106,7 +106,7 @@
   ],
   "heard": [
     {
-      "id": "mum-heard", "set": "seen", "stt": "../burn-the-chat-2026-12-17/v2/notes/mum/stt.json",
+      "id": "mum-heard", "set": "seen", "stt": "sources/mum/stt.json",
       "asks": [
         { "type": "Fork", "words": "can you bring the big pot,", "alt": ["So can you bring the big pot,"] },
         { "type": "Slide", "unit": "time", "words": "What time can you get here?", "limits": [{ "side": "before", "at": "15:00" }], "place": "Hazelwood" },
@@ -117,7 +117,7 @@
       "tags": ["I've not rung, have I?", "you can't look at it, can you?"]
     },
     {
-      "id": "landlord-heard", "set": "seen", "stt": "../burn-the-chat-2026-12-17/v2/notes/landlord/stt.json",
+      "id": "landlord-heard", "set": "seen", "stt": "sources/landlord/stt.json",
       "asks": [
         { "type": "Slide", "unit": "day", "words": "which day suits you?", "limits": [{ "side": "before", "at": "wednesday" }] },
         { "type": "Fork", "words": "will you be in?", "alt": ["And will you be in?"] },
