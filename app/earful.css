@@ -1,0 +1,29 @@
+/* Special Gothic and Besley Italic, SIL Open Font License 1.1: fonts/OFL-SpecialGothic.txt, fonts/OFL-Besley.txt */
+@font-face {
+  font-family: "Gothic";
+  src: url("fonts/SpecialGothic%5Bwdth%2Cwght%5D.ttf") format("truetype");
+  font-weight: 400 700;
+  font-stretch: 75% 125%;
+  font-display: block;
+}
+@font-face {
+  font-family: "Hers";
+  src: url("fonts/Besley-Italic%5Bwght%5D.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: block;
+}
+
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #c9c5bd; -webkit-tap-highlight-color: transparent; }
+body { touch-action: manipulation; }
+#stage { position: fixed; inset: 0; height: 100svh; outline: none; cursor: default; font: 500 20px/1.2 "Gothic", sans-serif; color: #1d1a17; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.type { position: absolute; inset: 0; pointer-events: none; }
+.type > * { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; font-variant-numeric: tabular-nums; letter-spacing: -0.005em; text-wrap: balance; }
+.type b { font-weight: 700; }
+/* her words: Besley Italic at a label's weight, so it reads as her voice printed and not as a magazine */
+.type > .her { font-family: "Hers", serif; font-style: italic; font-weight: 620; letter-spacing: -0.01em; }
+/* the one blank: 44 px to the touch, a short line in the tape's colour that turns to ink when it is being written on */
+.type input { pointer-events: auto; box-sizing: border-box; width: 168px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0; outline: none; font: inherit; font-weight: 600; line-height: 44px; color: inherit; letter-spacing: inherit; caret-color: currentColor; background: linear-gradient(var(--tape, #b9a79b), var(--tape, #b9a79b)) left calc(50% + 0.78em) / 60px 2px no-repeat; -webkit-user-select: text; user-select: text; }
+.type input:focus, .type input:not(:placeholder-shown) { background-image: linear-gradient(#1d1a17, #1d1a17); background-size: 100% 2px; }
+.type input::placeholder { color: transparent; }
