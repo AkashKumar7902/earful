@@ -2,14 +2,14 @@
 
 Someone sent you a long voice note: Earful lifts out the few seconds that need something from you, in their own voice, and you answer each with a thumb.
 
-<p align="center"><img src="docs/earful.gif" width="360" alt="Mum's 4:03 voice note on a phone. One pull brings it down to the five seconds that ask something, and four answers become one reply."></p>
+<p align="center"><img src="docs/earful.gif" width="360" alt="Mum's 4:00 voice note on a phone. One pull brings it down to the five seconds that ask something, and four answers become one reply."></p>
 
 ## What it is
 
 You bring a voice note: hold the empty bubble and talk, pick or drop a file, or send it from WhatsApp through an iPhone Shortcut.
 Her voice lies on the page as one line; the bright stretches are the moments she is waiting for you.
-One pull and 4:03 falls to the seconds that matter; each question plays in her voice with its answers ready under your thumb.
-Your answers build one reply in her order, and Send hands it to the share sheet (on a laptop, copies it); her laughs and what to remember stay on her line.
+One pull and 4:00 falls to the seconds that matter; each question plays in her voice with its answers ready under your thumb.
+Your answers build one reply in her order, and when everything is answered Send hands it to the share sheet (on a laptop, copies it); her laughs and what to remember stay on her line.
 
 ## How OpenUI does the work
 
@@ -20,8 +20,8 @@ Earful's screen is an OpenUI Lang program. The model writes one program per note
 | Piece | For |
 |---|---|
 | `Fork` | an ask with two answers: yes or no, this or that |
-| `Slide` | an ask for a time or a day, with her limits (and a place's hours) as walls on the rail |
-| `Beads` | an ask about which people are coming |
+| `Slide` | an ask for a time or a day: a strip of tags, with her limits (and a place's hours) as its ends |
+| `Beads` | an ask about which people are coming: a ticket to tear off for each name |
 | `Keep` | something to remember, nothing to answer |
 | `Gold` | a moment she laughs |
 
@@ -41,11 +41,11 @@ $home = null
 $key_option = null
 ```
 
-`[36, 39]` is "which day suits you?" and `[32, 34]` is "not before Wednesday.", which becomes a wall on the rail of days. `[41, 44]` is "will you be in?". `[48, 66]` is "shall I let him in myself, or will you leave your key next door with Brenda at number twelve?". The two Keeps are "It's due its service." and "forty-five pounds, and it's paid."
+`[36, 39]` is "which day suits you?" and `[32, 34]` is "not before Wednesday.", which is where the strip of days begins. `[41, 44]` is "will you be in?". `[48, 66]` is "shall I let him in myself, or will you leave your key next door with Brenda at number twelve?". The two Keeps are "It's due its service." and "forty-five pounds, and it's paid."
 
 - **State.** Every ask has its own `$variable`, declared `null`. Your answer is that variable: the piece reads it with `useStateField` and your thumb sets it. `onStateUpdate` keeps the answers in the browser (IndexedDB), and they come back as `initialState` after a reload.
 - **Branches.** `key_option` exists only while `$home == "b"`. Say you'll be out and his second question grows on the page; change your mind and it goes. OpenUI's own evaluation decides, not code of ours.
-- **Functions.** `@Say($day)` turns `"friday"` into "Friday" and `"16:00"` into "four". In Mum's note, `"I'll be at Tong on Saturday at " + @Say($when) + "."` with the bead on half past four becomes "I'll be at Tong on Saturday at half past four." `@Names($who, "is", "are")` gives "Nell's coming."
+- **Functions.** `@Say($day)` turns `"friday"` into "Friday" and `"16:00"` into "four". In Mum's note, `"I'll be at Tong on Saturday at " + @Say($when) + "."` with half past four chosen becomes "I'll be at Tong on Saturday at half past four." `@Names($who, "is", "are")` gives "Nell's coming."
 - **Rendering.** `lib/client/screen.tsx` hands each note's program to OpenUI's `Renderer` with the library. Its components draw nothing. Each one puts a holder for its piece (its variable, its value, its evaluated sentence) on a bridge, and a canvas engine (`lib/ui/`) draws the piece and takes the touch. So a piece stands on the page only while the Renderer renders it, and the sentence in your reply is the one the Renderer worded.
 
 **The guards** (`lib/contract/check.ts`). The model is not trusted with anything that matters. Before a program reaches the page, code parses it with OpenUI's parser and evaluates it with OpenUI's evaluator for every branch, then:
@@ -120,7 +120,7 @@ The three voices on the page, Mum, Keith and Grandad, are invented scripts read 
 
 - Every test note so far is written text or a synthetic voice. No real person's voice note has been through it yet.
 - The iPhone route (the Shortcut, the share sheet, her voice with the silent switch on) has not been checked on a real iPhone. On Android there is no share target yet: pick or drop the file.
-- A place's hours need to know roughly where the visitor is, which comes from Vercel's location headers. Run locally there is no lookup. Mum's sample carries one saved answer for Tong Garden Centre, so her slider shows the place's wall.
+- A place's hours need to know roughly where the visitor is, which comes from Vercel's location headers. Run locally there is no lookup. Mum's sample carries one saved answer for Tong Garden Centre, so her strip of times stops where the place shuts.
 - A choice between three things has no piece, so it is left out. A second note from the same person does not yet change the first one's screen.
 - Ten heard notes a day per visitor (and thirty sent) are counted in memory, so on Vercel each running instance counts on its own. The day as a whole is held by the Monid budget.
 - Monid's CDN keeps serving a link it already served until the link expires, an hour at most, even after the sound is removed.
