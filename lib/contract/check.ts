@@ -519,8 +519,10 @@ export function check(program: string, words: Word[], { loud = null, duration = 
       out.ends = {};
       for (const e of ["a", "b"] as const) {
         const s = endWords ? endWords[e] : p[e + "Words"] ? span(p[e + "Words"], r.id, true) : null, text = s && textOf(words, s);
-        // fix: a colour she named only outside the question stays out of your sentence ("the big orange pot")
-        const near = new Set([...words.slice(out.from, out.to + 1), ...(s ? words.slice(s[0], s[1] + 1) : [])].map((w) => bare(w.t)));
+        // fix: a colour she named only outside the question stays out of your sentence. The question is the words the
+        // program points at, all of them: what code takes off the print ("the big pot, the orange one?" is printed as
+        // "Can you bring the big pot?") she still said there, so "the big orange pot" stands as the program wrote it.
+        const near = new Set([...words.slice(words0[0], words0[1] + 1), ...words.slice(out.from, out.to + 1), ...(s ? words.slice(s[0], s[1] + 1) : [])].map((w) => bare(w.t)));
         const parts = String(p[e]).split(" "), named = p.aWords || p.bWords;
         const says = named ? String(p[e]) : parts.filter((w, i) => !(COLOURS.has(bare(w)) && !near.has(bare(w)) && /^[a-z]/.test(parts[i + 1] ?? "") && !/^ones?\b/.test(bare(parts[i + 1])))).join(" ");
         out.ends[e] = { says: sentence(says, e), words: s, colour: text?.split(/\s+/).map(bare).find((t) => COLOURS.has(t)) ?? null };

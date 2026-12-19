@@ -25,8 +25,9 @@ body { touch-action: manipulation; }
    Its sentence is never balanced (draw.js sets text-wrap-style: auto): the first time Safari 18 lays out a balanced block it
    measures the line without an inline-block's width, holds it to that, and the line's last piece goes to a second line. */
 .type i.blank { display: inline-block; width: 2em; height: 0.1em; margin: 0 0.08em; background: currentColor; vertical-align: baseline; }
-/* her words: Besley Italic at a label's weight, so it reads as her voice printed and not as a magazine */
-.type > .her { font-family: "Hers", serif; font-style: italic; font-weight: 620; letter-spacing: -0.01em; }
+/* her words: Besley Italic at a sentence's weight, so it reads as her voice printed and not as a magazine
+   (draw.js sets the weight on each piece of text: 500, and 560 on a kept slip; her words are measured at 500 too) */
+.type > .her { font-family: "Hers", serif; font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
 /* the one blank: 44 px to the touch, a short line in the tape's colour that turns to ink when it is being written on */
 .type input { pointer-events: auto; box-sizing: border-box; width: 168px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0; outline: none; font: inherit; font-weight: 600; line-height: 44px; color: inherit; letter-spacing: inherit; caret-color: currentColor; background: linear-gradient(var(--tape, #b9a79b), var(--tape, #b9a79b)) left calc(50% + 0.78em) / var(--blank, 96px) 2px no-repeat; -webkit-user-select: text; user-select: text; }
 .type input:focus, .type input:not(:placeholder-shown) { background-image: linear-gradient(#1d1a17, #1d1a17); background-size: 100% 2px; }
