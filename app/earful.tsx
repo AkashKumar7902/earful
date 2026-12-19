@@ -27,6 +27,16 @@ type Where = { view?: "note" | "shelf"; id?: string; open?: string | null; secon
 // to foil. Answers are the notebook's.
 const WHERE = "earful.where";
 const readWhere = (): Where => { try { return JSON.parse(localStorage.getItem(WHERE) ?? "{}"); } catch { return {}; } };
+// /?fresh: where you were in the samples goes with their answers (notebook.ts), so the page opens on Mum, unheard.
+// The link loses its ?fresh, so a reload keeps what you do next.
+function freshWhere(): Where {
+  const w = readWhere(), own = (ids?: string[]) => ids?.filter((id) => book.snapshot().notes.find((n) => n.id === id)?.source !== "sample");
+  const out: Where = { started: own(w.started), landed: own(w.landed), foil: own(w.foil) };
+  localStorage.setItem(WHERE, JSON.stringify(out));
+  const u = new URL(location.href); u.searchParams.delete("fresh");
+  history.replaceState(null, "", u.pathname + u.search + u.hash);
+  return out;
+}
 function keepWhere(e: Engine) {
   let due = false;
   const write = () => {
@@ -50,7 +60,7 @@ function begin(stage: HTMLElement) {
     const sync = () => engine.sync(book.snapshot().notes);
     book.subscribe(sync);
     sync();
-    engine.restore(readWhere());
+    engine.restore(book.fresh ? freshWhere() : readWhere());
     // what you do to a note, kept. Answers are kept by OpenUI's onStateUpdate (screen.tsx)
     engine.on("back", ({ id, piece }) => void book.putBack(id, piece.id));
     engine.on("unback", ({ id, piece }) => void book.putBack(id, piece.id, false));

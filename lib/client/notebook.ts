@@ -22,9 +22,16 @@ const put = (n: Note) => {
 const find = (id: string) => state.notes.find((n) => n.id === id);
 
 // ---- loading ----
+// /?fresh opens the samples as a first visit finds them: their answers, sends and throws are forgotten. Notes you
+// brought keep theirs.
+export const fresh = typeof location !== "undefined" && new URLSearchParams(location.search).has("fresh");
 let opening: Promise<void> | null = null;
 export const load = () => (opening ??= open());
 async function open() {
+  if (fresh) {
+    localStorage.removeItem(THROWN);
+    for (const n of await allNotes()) if (n.source === "sample") await forgetNote(n.id);
+  }
   const [stored, people] = await Promise.all([allNotes(), allPeople()]);
   const samples = await loadSamples(stored);
   const brought: Note[] = [];
