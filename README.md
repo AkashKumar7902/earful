@@ -2,6 +2,8 @@
 
 Someone sent you a long voice note: Earful lifts out the few seconds that need something from you, in their own voice, and you answer each with a thumb.
 
+Try it on a phone: **[earful-roan.vercel.app](https://earful-roan.vercel.app)**. Watch the minute: **[youtu.be/wR1eWfBFmWc](https://youtu.be/wR1eWfBFmWc)**.
+
 <p align="center"><img src="docs/earful.gif" width="360" alt="Mum's 4:00 voice note on a phone. One pull brings it down to the four questions she asks, and four answers become one reply."></p>
 
 ## What it is
