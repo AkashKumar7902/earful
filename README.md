@@ -1,8 +1,16 @@
 # Earful
 
-Someone sent you a long voice note: Earful lifts out the few seconds that need something from you, in their own voice, and you answer each with a thumb.
+Mum sends a four-minute voice note, and five seconds of it need an answer. Earful lifts out her four questions, in her own voice, and you answer each with a thumb.
 
 Try it on a phone: **[earful-roan.vercel.app](https://earful-roan.vercel.app)**. Watch the minute: **[youtu.be/wR1eWfBFmWc](https://youtu.be/wR1eWfBFmWc)**.
+
+## For judges
+
+Use a phone and open **[earful-roan.vercel.app/?fresh](https://earful-roan.vercel.app/?fresh)**. If you have been before, `?fresh` gives you Mum, Keith and Grandad unanswered again; notes you brought stay.
+
+- **Usefulness.** Tap Mum's 4:00 note, then pull the ring under her line down. Answer her four questions and tap Send. The four answers leave as one reply, in her order, through the share sheet.
+- **Interface fit.** At "What time can you get here?", slide your thumb along the times and off the left end: the strip knocks and she says "Not before three, mind." The other end stops where Tong Garden Centre shuts. Then tap Keith at the top, pull, pick a day and tap "I won't be in for the boiler service.": a new question grows, about leaving the key with Brenda.
+- **UX polish.** At "Is Sam coming? And Nell?", tap Sam and the ticket tears off the strip. Watch the big number count her questions down, 4 to 0, as you answer.
 
 <p align="center"><img src="docs/earful.gif" width="360" alt="Mum's 4:00 voice note on a phone. One pull brings it down to the four questions she asks, and four answers become one reply."></p>
 
@@ -19,13 +27,13 @@ Earful's screen is an OpenUI Lang program. The model writes one program per note
 
 **The library** (`lib/contract/library.ts`) has a root, `Note`, and five pieces:
 
-| Piece | For |
-|---|---|
-| `Fork` | an ask with two answers: yes or no, this or that, as two slips one above the other |
-| `Slide` | an ask for a time or a day: a strip of tags, with her limits (and a place's hours) as its ends |
-| `Beads` | an ask about which people are coming: a ticket to tear off for each name, and one pull for the rest not coming |
-| `Keep` | something to remember, nothing to answer: it drops onto her line by itself |
-| `Gold` | a moment she laughs |
+| Piece | For | Mum says | On the page |
+|---|---|---|---|
+| `Fork` | an ask with two answers: yes or no, this or that | "Can you bring the big pot?" | two slips, one above the other: "I'll bring the big orange pot on Sunday." and "I can't bring the pot on Sunday, sorry." |
+| `Slide` | an ask for a time or a day | "What time can you get here? Not before three, mind." | a strip of times from 3:00 to 5:00. Her "not before three" is one end, and Tong Garden Centre shutting at 5:30 is the other |
+| `Beads` | an ask about which people are coming | "Is Sam coming? And Nell?" | a ticket for Sam and one for Nell to tear off, and one pull on the tag below for "Sam and Nell can't come on Sunday." |
+| `Keep` | something to remember, nothing to answer | "Sunday, come round the side door." | it drops onto her line by itself |
+| `Gold` | a moment she laughs | "two cushions I've not paid for" (she chuckles) | the laugh stays on her line |
 
 Her words are never text in the program. They are spans of word ids (`[36, 39]`) into what was heard, so what you see and hear of her is exactly what she said. The library also has two functions, `@Say` and `@Names`, and they are the only way a time, a day or a name gets into one of your sentences. OpenUI's `generateSystemPrompt` turns the library into the model's instructions, with Earful's rules and a made-up example added (`lib/contract/prompt.ts`). The prompt stays on the server.
 
@@ -72,7 +80,7 @@ Every outside call except the model goes through one Monid key, as `POST https:/
 
 Scribe returns every word with its start and end time, and her laughs and sighs as timed events. That is what lets Earful cut her own voice to the word and find the laughs. The sound is removed from Monid's store as soon as it has been heard, and `maxCost` is sized to the note's length, so a run cannot cost more than that note should.
 
-When a time question names a place ("what time can you get here?" while she is at Tong Garden Centre), the server asks Google Maps through Monid for that place near the visitor, on the day she means. If the listings whose names hold her words agree on that day's hours, the opening and closing times stand on the rail as a second wall, beside hers.
+When a time question names a place ("what time can you get here?" while she is at Tong Garden Centre), the server asks Google Maps through Monid for that place near the visitor, on the day she means. If the listings whose names hold her words agree on that day's hours, the opening and closing times stand on the rail as a second wall, beside hers. Run locally there is no location, so no lookup; Mum's sample keeps the hours it was given for Tong Garden Centre.
 
 **A 4:37 note.** The hearing bills are exact to the second: 37 s cost $0.002261, 1:58 cost $0.007211 and Mum's 4:03 cost $0.01485, all $0.22 an hour. A 4:37 note is 277 s, so $0.0169 to hear, plus $0.00015 if it names a place: under two cents. The file store is free and the model is a free one. Hearing takes 4 to 7 s, writing the screen 2 to 4 s, and her voice plays from the first tap while it happens.
 
@@ -120,9 +128,8 @@ The three voices on the page, Mum, Keith and Grandad, are invented scripts read 
 
 ## What is not finished
 
-- Every test note so far is written text or a synthetic voice. No real person's voice note has been through it yet.
-- On a real iPhone, Safari plays her voice, and Send opens the share sheet with the reply. The Shortcut that brings a WhatsApp note in, and her voice with the silent switch on, have not been checked yet. On Android there is no share target yet: pick or drop the file.
-- A place's hours need to know roughly where the visitor is, which comes from Vercel's location headers. Run locally there is no lookup. Mum's sample carries one saved answer for Tong Garden Centre, so her strip of times stops where the place shuts.
-- A choice between three things has no piece, so it is left out. A second note from the same person does not yet change the first one's screen.
-- Ten heard notes a day per visitor (and thirty sent) are counted in memory, so on Vercel each running instance counts on its own. The day as a whole is held by the Monid budget.
-- Monid's CDN keeps serving a link it already served until the link expires, an hour at most, even after the sound is removed.
+- Every voice so far is a written script read by a synthetic voice. No real person's voice note has been through it.
+- On an iPhone her voice plays and Send opens the share sheet. The WhatsApp Shortcut and the silent switch are not checked yet. Android has no share target: pick or drop the file.
+- A choice between three things has no piece, so it is left out.
+- The visitor limits (ten heard notes a day, thirty sent) are counted in memory, per running instance. The Monid budget, $0.50 a day, caps the day as a whole.
+- After a sound is removed, Monid's CDN can still serve a link it already gave out, for up to an hour.
