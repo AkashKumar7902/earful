@@ -22,7 +22,8 @@ body { touch-action: manipulation; }
 .type > * { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; font-variant-numeric: tabular-nums; letter-spacing: -0.005em; text-wrap: balance; }
 .type b { font-weight: 700; }
 /* the blank in a sentence not yet finished: a rule on the baseline, about a word wide, in the sentence's own ink.
-   Its sentence is never balanced (draw.js sets text-wrap-style: auto): Safari 18 breaks a balanced line that holds an inline-block. */
+   Its sentence is never balanced (draw.js sets text-wrap-style: auto): the first time Safari 18 lays out a balanced block it
+   measures the line without an inline-block's width, holds it to that, and the line's last piece goes to a second line. */
 .type i.blank { display: inline-block; width: 2em; height: 0.1em; margin: 0 0.08em; background: currentColor; vertical-align: baseline; }
 /* her words: Besley Italic at a label's weight, so it reads as her voice printed and not as a magazine */
 .type > .her { font-family: "Hers", serif; font-style: italic; font-weight: 620; letter-spacing: -0.01em; }
