@@ -124,8 +124,6 @@ The Shortcut: Show in Share Sheet (Media, Files), then Get Contents of URL (POST
 
 Her voice goes to ElevenLabs (through Monid) to be heard, and the words she said go to Thesys and the model to be written; the server keeps nothing, and your notes and answers stay in your browser.
 
-The three voices on the page, Mum, Keith and Grandad, are invented scripts read by a synthetic voice.
-
 ## What is not finished
 
 - Every voice so far is a written script read by a synthetic voice. No real person's voice note has been through it.
